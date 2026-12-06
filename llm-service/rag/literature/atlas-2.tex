@@ -1,0 +1,810 @@
+\documentclass[10pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage[version=4]{mhchem}
+\usepackage{stmaryrd}
+\usepackage{graphicx}
+\usepackage[export]{adjustbox}
+\graphicspath{ {./images/} }
+
+\DeclareUnicodeCharacter{22EF}{\ifmmode\cdots\else{$\cdots$}\fi}
+\DeclareUnicodeCharacter{03BC}{\ifmmode\mu\else{$\mu$}\fi}
+
+\begin{document}
+\section*{CHAPTER 43}
+\section*{THE GAMMA FUNCTION $\Gamma(v)$}
+The gamma function is unusual in the simplicity of its recurrence properties. It is because of this that the gamma function (and its special case, the factorial) plays such an important role in the theory of other functions. The reciprocal $1 / \Gamma(v)$ and the logarithm $\ln \{\Gamma(v)\}$ are also important and are discussed in this chapter, as is the related complete beta function $\mathrm{B}(v, \mu)$, which is addressed in Section 43:13.
+
+Formulas involving the gamma function often become simpler when written for argument $1+v$ rather than $v$, and we have sometimes taken advantage of this fact. Because $v \Gamma(v)=\Gamma(1+v)$, such a change of argument is readily achieved.
+
+\section*{43:1 NOTATION}
+The gamma function is also known as Euler's integral of the second kind. $\Gamma(1+v)$ is sometimes symbolized $v$ ! or $\Pi(v)$ and termed the factorial function or pi function, respectively. To avoid possible confusion with the functions of Chapter 45, $\Gamma$ is sometimes distinguished as the complete gamma function.
+
+\section*{43:2 BEHAVIOR}
+The behavior of $\Gamma(v)$ for $-5<v<6$ is shown on the accompanying map, Figure 43-1; it is complicated. For positive argument, the gamma function passes through a shallow minimum between $v=1$ and $v=2$ and increases steeply as $v=0$ or $v=\infty$ is approached. On the negative side, $\Gamma(v)$ is segmented: it has positive values for $-2<v<-1,-4<v<-3,-6<v<-5, \cdots$ but negative values for $-1<v<0,-3<v<-2,-5<v<-4, \cdots$, with discontinuities at $v=0,-1,-2, \cdots$. The gamma function never takes the value zero, but it comes very close between consecutive large negative integers.
+
+The reciprocal $1 / \Gamma(v)$ has no discontinuities. It rapidly approaches zero as $v \rightarrow \infty$ and equals zero at $v=0,-1$, -2, ⋯. As shown on the map, its oscillations become increasingly violent as the argument becomes more negative.
+
+The logarithm $\ln \{\Gamma(v)\}$ is usually only considered for $v>0$. This is the convention adopted in drawing the map, which shows that $\ln \{\Gamma(v)\}$ is a positive function except between $v=1$ and $v=2$, where it is briefly and slightly negative.\\
+\includegraphics[max width=\textwidth, alt={}, center]{6beab7fc-8a80-42ac-b292-ed0353651192-02_1084_1493_278_311}
+
+\section*{43:3 DEFINITIONS}
+Although it is restricted to positive arguments, the most useful definition of the (complete) gamma function is the Euler integral
+
+
+\begin{equation*}
+\Gamma(v)=\int_{0}^{\infty} t^{v-1} \exp (-t) \mathrm{d} t \quad v>0 \tag{43:3:1}
+\end{equation*}
+
+
+More comprehensive are the Gauss limit definition
+
+
+\begin{equation*}
+\Gamma(v)=\lim _{n \rightarrow \infty}\left\{\frac{n^{v}}{v(1+v)\left(1+\frac{v}{2}\right) \cdots\left(1+\frac{v}{n-1}\right)\left(1+\frac{v}{n}\right)}\right\} \tag{43:3:2}
+\end{equation*}
+
+
+and the infinite product definition of Weierstrass
+
+
+\begin{equation*}
+\frac{1}{\Gamma(v)}=v \exp (\gamma v) \prod_{j=1}^{\infty}\left(1+\frac{v}{j}\right) \exp \left(\frac{-v}{j}\right) \tag{43:3:3}
+\end{equation*}
+
+
+where $\gamma$ is Euler's constant [Chapter 1].\\[0pt]
+The (complete) gamma function may be expressed as a definite integral in many ways apart from the one given above. Gradshteyn and Ryzhik [Section 8.31] give a long list of which the following are representative:
+
+
+\begin{equation*}
+\Gamma(1+v)=\int_{0}^{1} \ln ^{v}\left(\frac{1}{t}\right) \mathrm{d} t \quad v>-1 \tag{43:3:4}
+\end{equation*}
+
+
+
+\begin{equation*}
+\Gamma(v)=s^{v} \int_{0}^{\infty} t^{v-1} \exp (-s t) \mathrm{d} t \quad v>0 \quad s>0 \tag{43:3:5}
+\end{equation*}
+
+
+
+\begin{equation*}
+\Gamma(v)=\omega^{v} \sec \left(\frac{\pi v}{2}\right) \int_{0}^{\infty} t^{v-1} \cos (\omega t) \mathrm{d} t \quad 0<v<1 \quad \omega>0 \tag{43:3:6}
+\end{equation*}
+
+
+The last two definitions may be regarded as Laplace and Fourier transforms, respectively.\\
+Likewise, there are several ways of representing the logarithm of the gamma function by means of integrals. One is
+
+
+\begin{equation*}
+\ln \{\Gamma(1+v)\}=\int_{0}^{1}\left(\frac{t^{v}-1}{t-1}-v\right) \frac{\mathrm{d} t}{\ln (t)} \quad v>-1 \tag{43:3:7}
+\end{equation*}
+
+
+and others may be found in Gradshteyn and Ryzhik [Section 8.34].
+
+\section*{43:4 SPECIAL CASES}
+The (complete) gamma function reduces to the factorial function [Chapter 2] when its argument is a positive integer:
+
+
+\begin{equation*}
+\Gamma(n)=(n-1)!\quad n=1,2,3, \cdots \tag{43:4:1}
+\end{equation*}
+
+
+The (complete) gamma function of odd multiples, positive or negative, of $\frac{1}{2}$ are all proportional to $\sqrt{\pi}$ :
+
+
+\begin{equation*}
+\Gamma(1 / 2)=\sqrt{\pi}=1.77245380599052 \tag{43:4:2}
+\end{equation*}
+
+
+
+\begin{equation*}
+\Gamma(n+1 / 2)=\frac{(2 n-1)!!}{2^{n}} \sqrt{\pi}=\frac{(2 n)!}{4^{n} n!} \sqrt{\pi}=(1 / 2)_{n} \sqrt{\pi} \quad n=0,1,2, \cdots \tag{43:4:3}
+\end{equation*}
+
+
+
+\begin{equation*}
+\Gamma(1 / 2-n)=\frac{(-2)^{n}}{(2 n-1)!!} \sqrt{\pi}=\frac{(-4)^{n}}{(2 n)!} \sqrt{\pi}=\frac{(-1)^{n}}{(1 / 2)_{n}} \sqrt{\pi} \quad n=0,1,2, \cdots \tag{43:4:4}
+\end{equation*}
+
+
+the constant of proportionality being a rational number (an integer or a fraction) involving double factorial [Section 2:13] or factorial [Chapter 2] functions or Pochhammer polynomials [Chapter 18].
+
+In a similar fashion, the (complete) gamma functions of certain multiples of $\frac{1}{3}$ may be expressed in terms of $\Gamma(1 / 3)$ or $\Gamma(2 / 3)$ :
+
+
+\begin{equation*}
+\Gamma(1 / 3)=2.67893853470775 \tag{43:4:5}
+\end{equation*}
+
+
+
+\begin{equation*}
+\Gamma(2 / 3)=\frac{2 \pi}{\sqrt{3} \Gamma(1 / 3)}=1.35411793942640 \tag{43:4:6}
+\end{equation*}
+
+
+The proportionality constants in these cases involve triple factorials [Section 2:13] or Pochhammer polynomials [Chapter 18]:
+
+
+\begin{equation*}
+\Gamma(n+1 / 3)=\frac{(3 n-2)!!!\Gamma(1 / 3)}{3^{n}}=(1 / 3)_{n} \Gamma(1 / 3) \quad n=0,1,2, \cdots \tag{43:4:7}
+\end{equation*}
+
+
+$$
+\begin{array}{ll}
+\Gamma(n+2 / 3)=\frac{(3 n-1)!!!}{3^{n}} \Gamma(2 / 3)=(2 / 3)_{n} \Gamma(2 / 3) & n=0,1,2, \cdots \qquad\text{43:4:8} \\
+\Gamma(1 / 3-n)=\frac{(-3)^{n}}{(3 n-1)!!!} \Gamma(1 / 3)=\frac{\Gamma(1 / 3)}{(1 / 3-n)_{n}} & n=0,1,2, \cdots \qquad\text{43:4:9} \\
+\Gamma(2 / 3-n)=\frac{(-3)^{n}}{(3 n-2)!!!} \Gamma(2 / 3)=\frac{\Gamma(2 / 3)}{(2 / 3-n)_{n}} & n=0,1,2, \cdots \qquad\text{43:4:10}
+\end{array}
+$$
+
+The (complete) gamma functions of one quarter and three quarters are related to Gauss's constant, $g$ [Section 1:7]:
+
+43:4:11 $\Gamma(1 / 4)=\sqrt{(2 \pi)^{3 / 2} g}=3.62560990822191$
+
+
+\begin{equation*}
+\Gamma(3 / 4)=\frac{\sqrt{2} \pi}{\Gamma(1 / 4)}=\sqrt{\frac{1}{g} \sqrt{\frac{\pi}{2}}}=1.22541670246518 \tag{43:4:12}
+\end{equation*}
+
+
+Thence, using expressions 43:5:5 or 43:5:6, the (complete) gamma functions of such arguments as $n+1 / 4$ or $\frac{3}{4}-n$ may be formulated.
+
+\section*{43:5 INTRARELATIONSHIPS}
+The (complete) gamma function obeys the reflection formulas
+
+
+\begin{equation*}
+\Gamma(-v)=\frac{-\pi \csc (\pi v)}{v \Gamma(v)}=\frac{\pi \csc (-\pi v)}{\Gamma(1+v)} \tag{43:5:1}
+\end{equation*}
+
+
+and
+
+
+\begin{equation*}
+\Gamma(1 / 2-v)=\frac{\pi \sec (\pi v)}{\Gamma(1 / 2+v)} \tag{43:5:2}
+\end{equation*}
+
+
+The recurrence formulas
+
+
+\begin{equation*}
+\Gamma(1+v)=v \Gamma(v) \tag{43:5:3}
+\end{equation*}
+
+
+and
+
+
+\begin{equation*}
+\Gamma(v-1)=\frac{\Gamma(v)}{v-1} \tag{43:5:4}
+\end{equation*}
+
+
+generalize to the formulas
+
+
+\begin{equation*}
+\Gamma(n+v)=v(1+v)(2+v) \cdots(n-1+v) \Gamma(v)=(v)_{n} \Gamma(v) \quad n=0,1,2, \cdots \tag{43:5:5}
+\end{equation*}
+
+
+and
+
+
+\begin{equation*}
+\Gamma(v-n)=\frac{\Gamma(v)}{(v-1)(v-2)(v-3) \cdots(v-n)}=\frac{(-)^{n} \Gamma(v)}{(1-v)_{n}} \quad n=0,1,2, \cdots \tag{43:5:6}
+\end{equation*}
+
+
+involving the Pochhammer polynomial [Chapter 18].\\
+The duplication and triplication formulas
+
+
+\begin{equation*}
+\Gamma(2 v)=\frac{4^{v}}{2 \sqrt{\pi}} \Gamma(v) \Gamma(1 / 2+v) \tag{43:5:7}
+\end{equation*}
+
+
+and
+
+
+\begin{equation*}
+\Gamma(3 v)=\frac{27^{v}}{2 \pi \sqrt{3}} \Gamma(v) \Gamma(1 / 3+v) \Gamma(2 / 3+v) \tag{43:5:8}
+\end{equation*}
+
+
+are the $n=2$ and 3 cases of the general Gauss-Legendre formula
+
+
+\begin{equation*}
+\Gamma(n v)=\sqrt{\frac{2 \pi}{n}} \frac{n^{n v}}{(2 \pi)^{n / 2}} \prod_{j=0}^{n-1} \Gamma\left(\frac{j}{n}+v\right) \quad n=2,3,4, \cdots \tag{43:5:9}
+\end{equation*}
+
+
+which applies for any positive integer multiplier $n$.\\
+From 43:5:5 and 43:5:6, one may derive the expressions
+
+
+\begin{equation*}
+\frac{\Gamma(n+v)}{\Gamma(v)}=(v)_{n} \quad n=1,2,3, \cdots \tag{43:5:10}
+\end{equation*}
+
+
+and
+
+
+\begin{equation*}
+\frac{\Gamma(v-n)}{\Gamma(v)}=\frac{(-1)^{n}}{(1-v)_{n}} \quad n=1,2,3, \cdots \tag{43:5:11}
+\end{equation*}
+
+
+for the ratio of the (complete) gamma functions of two arguments that differ by an integer. These formulas may be used even when the individual gamma functions are infinite; for example, $\Gamma(v-3) / \Gamma(v) \rightarrow-1 / 6$ as $v \rightarrow 0$.
+
+Because of the frequent occurrence of the reciprocal gamma function in power series expansions of transcendental functions, particular values of the latter functions often serve as sums of infinite series of reciprocal gamma functions. For example, on account of expansion 41:6:4, we have
+
+
+\begin{equation*}
+\frac{1}{\Gamma(1 / 2)}+\frac{1}{\Gamma(1)}+\frac{1}{\Gamma(3 / 2)}+\cdots=\sum_{j=1}^{\infty} \frac{1}{\Gamma\left(\frac{j}{2}\right)}=\frac{1}{\sqrt{\pi}}+e \operatorname{erfc}(-1)=5.57316966431004 \tag{43:5:12}
+\end{equation*}
+
+
+while
+
+
+\begin{equation*}
+\frac{1}{\Gamma(v)}-\frac{1}{\Gamma(v+1)}+\frac{1}{\Gamma(v+2)}-\cdots=\sum_{j=1}^{\infty} \frac{(-1)^{j}}{\Gamma(v+j)}=\frac{\gamma \mathrm{n}(v-1,-1)}{e} \tag{43:5:13}
+\end{equation*}
+
+
+follows from the expansion in Section 45:5, $\gamma \mathrm{n}$ being the entire incomplete gamma function [Chapter 45].
+
+\section*{43:6 EXPANSIONS}
+Early coefficients in the power series expansion of the (complete) gamma function
+
+
+\begin{equation*}
+\Gamma(v)=\sum_{j=1}^{\infty} b_{j} v^{j} \quad v \neq 0,-1,-2, \cdots \tag{43:6:1}
+\end{equation*}
+
+
+are $b_{1}=1, b_{2}=-\gamma, b_{3}=\left(6 \gamma^{2}+\pi^{2}\right) / 12$ and subsequent coefficients may be found from the recursion formula
+
+
+\begin{equation*}
+b_{j+1}=\frac{-1}{j}\left[\gamma b_{j}+(-)^{j} \sum_{k=1}^{j-1}(-)^{k} \zeta(j+1-k) b_{k}\right] \quad j=1,2,3, \cdots \tag{43:6:2}
+\end{equation*}
+
+
+Here $\gamma$ denotes Euler's constant [Section 1:7] and $\zeta(n)$ is the $n$th zeta number [Chapter 3]. A very similar expansion holds for the reciprocal of the gamma function
+
+
+\begin{equation*}
+\frac{1}{\Gamma(v)}=\sum_{j=1}^{\infty} c_{j} v^{j} \tag{43:6:3}
+\end{equation*}
+
+
+and in this case $c_{1}=1, c_{2}=\gamma$, and $c_{3}=\left(6 \gamma^{2}-\pi^{2}\right) / 12$, with a recursion formula,
+
+
+\begin{equation*}
+c_{j+1}=\frac{1}{j}\left[\gamma c_{j}+(-)^{j} \sum_{k=1}^{j-1}(-)^{k} \zeta(j+1-k) c_{k}\right] \quad j=1,2,3, \cdots \tag{43:6:4}
+\end{equation*}
+
+
+that differs only in a sign from formula 43:6:2. Numerical values of $c_{j}$ for $j=1,2,3, \cdots, 26$ are listed by Abramowitz and Stegun [page 256].
+
+The power series expansion of the logarithm of the (complete) gamma function is less complicated:
+
+
+\begin{equation*}
+\ln \{\Gamma(1+v)\}=-\gamma v+\frac{\pi^{2}}{12} v^{2}-\cdots=-\gamma v+\sum_{j=2}^{\infty} \frac{\zeta(j)}{j}(-v)^{j} \quad-1<v \leq 1 \tag{43:6:5}
+\end{equation*}
+
+
+More rapidly convergent is the similar series
+
+
+\begin{equation*}
+\ln \{\Gamma(1+v)\}=(1-\gamma) v+\frac{1}{2} \ln \left(\frac{\pi v(1-v)}{(1+v) \sin (\pi v)}\right)-\sum_{j}^{\infty} \frac{\zeta(j)-1}{j} v^{j} \quad j=3,5,7, \cdots \quad-1<v<1 \tag{43:6:6}
+\end{equation*}
+
+
+The gamma function may also be expanded as the infinite product
+
+
+\begin{equation*}
+\Gamma(1+v)=\prod_{j=1}^{\infty} \frac{(j+1)^{v}}{(j+v) j^{v-1}} \tag{43:6:7}
+\end{equation*}
+
+
+An asymptotic expansion of the gamma function is provided by Stirling's formula (James Stirling, 1692-1770, Scottish mathematician):
+
+
+\begin{equation*}
+\Gamma(v) \sim \sqrt{\frac{2 \pi}{v}} \exp (-v) v^{v}\left(1+\frac{1}{12 v}+\frac{1}{288 v^{2}}-\frac{139}{51840 v^{3}}-\cdots\right) \quad v \rightarrow \infty \tag{43:6:8}
+\end{equation*}
+
+
+The corresponding asymptotic expansion for the gamma function's logarithm is
+
+
+\begin{equation*}
+\ln \{\Gamma(v)\} \sim \ln (\sqrt{2 \pi})-v+(v-1 / 2) \ln (v)+\frac{1}{12 v}-\frac{1}{360 v^{3}}+\cdots+\frac{\mathrm{B}_{2 j}}{2 j(2 j-1) v^{2 j-1}}+\cdots \quad v \rightarrow \infty \tag{43:6:9}
+\end{equation*}
+
+
+where $\mathrm{B}_{2 j}$ denotes a Bernoulli number [Chapter 4]. The series that is part of $43: 6: 9$ is the asymptotic expansion of an integral that defines the Binet function (Jacques Phillipe Marie Binet, French physicist and astronomer, 1786-1856)
+
+
+\begin{equation*}
+\frac{-v^{\infty}}{\pi} \int_{0}^{\infty} \frac{\ln (1-\exp (-2 \pi t))}{v^{2}+t^{2}} \mathrm{~d} t \sim \frac{1}{12 v}-\frac{1}{360 v^{3}}+\frac{1}{1260 v^{5}}-\cdots=\sum_{j=1} \frac{\mathrm{~B}_{2 j}}{2 j(2 j-1) v^{2 j-1}} \tag{43:6:10}
+\end{equation*}
+
+
+Though exact only in the $j \rightarrow \infty$ or $v \rightarrow \infty$ limit, truncated versions of expansions 43:6:3-9 are remarkably accurate for modest values of the argument [see 43:9:1, for example]. Relationship 43:6:9 is a special case of Barnes's asymptotic expansion (Ernest William Barnes, English mathematician and bishop, 1874-1953)
+
+
+\begin{align*}
+\ln \{\Gamma(v+c)\} \sim(v+c) \ln (v)-v & +\frac{1}{2} \ln \left(\frac{2 \pi}{v}\right)+\frac{6 c^{2}-6 c+1}{12 v}  \tag{43:6:11}\\
+& -\frac{2 c^{3}-3 c^{2}+c}{12 v^{2}}+\cdots-\frac{\mathrm{B}_{j+1}(c)}{j(j+1)(-v)^{j}}+\cdots \quad v \rightarrow \infty
+\end{align*}
+
+
+where $\mathrm{B}_{j+1}(c)$ denotes a Bernoulli polynomial [Chapter 20]. From this expansion one may also derive the useful expansion
+
+
+\begin{equation*}
+\frac{\Gamma(v+c)}{\Gamma(v)} \sim v^{c}\left[1+\frac{c(c-1)}{2 v}+\frac{c(c-1)(c-2)(3 c-1)}{24 v^{2}}+\frac{c^{2}(c-1)^{2}(c-2)(c-3)}{48 v^{3}}+\cdots\right] \quad v \rightarrow \infty \tag{43:6:12}
+\end{equation*}
+
+
+for the ratio of two gamma functions of large, but not very different, arguments.
+
+\section*{43:7 PARTICULAR VALUES}
+In addition to those reported in 43:4:5,6 and 43:4:11,12, there are the following:
+
+\begin{center}
+\begin{tabular}[t]{|l|l|l|l|l|l|l|l|l|l|l|l|l|l|l|}
+\hline
+$v$ & $-\frac{5}{2}$ & -2 & $-\frac{3}{2}$ & -1 & $-\frac{1}{2}$ & 0 & $\frac{1}{2}$ & 1 & $\frac{3}{2}$ & 2 & $\frac{5}{2}$ & 3 & $\frac{7}{2}$ & $\infty$ \\
+\hline
+$\Gamma(v)$ & $\frac{-8 \sqrt{\pi}}{15}$ & $-\infty \mid+\infty$ & $\frac{4 \sqrt{\pi}}{3}$ & $+\infty \mid-\infty$ & $-2 \sqrt{\pi}$ & $-\infty \mid+\infty$ & $\sqrt{\pi}$ & 1 & $\frac{\sqrt{\pi}}{2}$ & 1 & $\frac{3 \sqrt{\pi}}{4}$ & 2 & $\frac{15 \sqrt{\pi}}{8}$ & $\infty$ \\
+\hline
+\end{tabular}
+\end{center}
+
+Local maxima or minima of $\Gamma(v)$ correspond to the zeros of the digamma function [Section 44:7].
+
+\section*{43:8 NUMERICAL VALUES}
+Except at $v=0,-1,-2, \cdots$, (where discontinuities occur) and in the immediate vicinity of these values, Equator's gamma function routine (keyword Gamma) returns values of $\Gamma(v)$ precise to 15 decimal digits for inputs in the range $-170 \leq v \leq 170$. Relation 43:4:1 is exploited if $v$ is a positive integer. Otherwise, Equator calculates the integer value $I=\operatorname{Int}(v)$ and the fractional value $f=\operatorname{frac}(v)$ of the input argument, and then employs the algorithm
+
+
+\begin{equation*}
+\Gamma(v)\left\{\begin{array}{rlr}
+\approx \frac{\pi P}{\sin (\pi f)} \sum_{j=1}^{28} c_{j}(1-f)^{j} & 0<f<1 / 2 \\
+=P \sqrt{\pi} & f=1 / 2 \\
+\approx P / \sum_{j=1}^{28} c_{j} f^{j} & 1 / 2<f<1
+\end{array}\right. \tag{43:8:1}
+\end{equation*}
+
+
+where $c_{j}$ is the $j$ th coefficient in equation 43:6:3. Pochhammer polynomials [Chapter 18] are used as follows
+
+
+\begin{equation*}
+P= \begin{cases}1 /(v)_{|I|} & I<0 \\ 1 & I=0 \\ (f)_{I} & I \geq 1\end{cases} \tag{43:8:2}
+\end{equation*}
+
+
+in the calculation of $P$. This strategy is based on equations 43:5:5 and 43:5:1.\\
+Equator also has the facility, especially useful when $v$ exceeds 170, to generate values of the logarithm of the gamma function via its ln- or log10-gamma function routines (keywords lnGamma and log10Gamma). For arguments in the range $0<v \leq 170$, it suffices to take the logarithm of the value generated by the algorithm outlined above. For $v>170$, Equator uses the formula
+
+
+\begin{equation*}
+\ln \{\Gamma(v)\} \approx v \ln (v)+\frac{\ln (2 \pi / v)}{2}-v+\frac{1}{12 v}-\frac{1}{360 v^{3}}+\frac{1}{1260 v^{5}} \tag{43:8:3}
+\end{equation*}
+
+
+which is a truncated version of 43:6:9, to produce ample precision. No values of $\ln \{\Gamma(v)\}$ are reported for negative $v$ because $\Gamma(v)$ is itself frequently negative (and hence its logarithm is complex) in this range of argument.
+
+\section*{43:9 LIMITS AND APPROXIMATIONS}
+In the limit of large argument,
+
+
+\begin{equation*}
+\Gamma(v) \rightarrow \sqrt{\frac{2 \pi}{v}} \exp \{-v\} v^{v} \quad v \rightarrow \infty \tag{43:9:1}
+\end{equation*}
+
+
+this being the leading term in Stirling's approximation 43:6:8.\\
+Close to its zeros, the reciprocal gamma function is approximated by
+
+
+\begin{equation*}
+\frac{1}{\Gamma(v)} \approx(-)^{n} n!(v+n)[1-(v+n) \psi(n+1)] \quad v \approx-n=0,-1,-2, \cdots \tag{43:9:2}
+\end{equation*}
+
+
+where $\psi$ denotes the digamma function [Chapter 44]. For example, close to the origin, $1 / \Gamma(v)$ is well approximated by $v+\gamma v^{2}$.
+
+The approximation
+
+
+\begin{equation*}
+\frac{\Gamma(v+1 / 2)}{\Gamma(v)} \approx \sqrt{v}\left[1-\frac{1}{8 v}+\frac{1}{128 v^{2}}+\frac{5}{1024 v^{3}}\right] \quad \text { large positive } v \tag{43:9:3}
+\end{equation*}
+
+
+is sometimes useful because of its rapid convergence. See the discussion surrounding equation 51:13:5 for another aspect of this ratio of gamma functions.
+
+\section*{43:10 OPERATIONS OF THE CALCULUS}
+Differentiation of the (complete) gamma function and its logarithm yield
+
+
+\begin{gather*}
+\frac{\mathrm{d}}{\mathrm{~d} v} \Gamma(v)=\psi(v) \Gamma(v)  \tag{$43: 10: 1$}\\
+\frac{\mathrm{d}^{n}}{\mathrm{~d} v^{n}} \ln \{\Gamma(v)\}=\psi^{(n-1)}(v) \quad n=1,2,3, \cdots \tag{43:10:2}
+\end{gather*}
+
+
+where $\psi$ and $\psi^{(n)}$ are the digamma and polygamma functions [Chapter 44].\\[0pt]
+Few simple integrals involving the gamma function have been established, although there are numerous integrals of products and quotients of gamma functions [see Gradshteyn and Ryzhik, Sections 6.41 and 6.42]. A number of integrals involving the logarithm of the gamma function, and including
+
+
+\begin{equation*}
+\int_{v}^{v+1} \ln \{\Gamma(t)\} \mathrm{d} t=\ln (\sqrt{2 \pi})+v \ln (v)-v \quad v>0 \tag{43:10:3}
+\end{equation*}
+
+
+are also listed by Gradshteyn and Ryzhik [Section 6.44]. The latter formula leads to
+
+
+\begin{equation*}
+\int_{1}^{n} \ln \{\Gamma(t)\} \mathrm{d} t=\frac{n-1}{2}[\ln (2 \pi)-n]+\sum_{j=2}^{n-1} j \ln (j) \quad n=2,3,4, \cdots \tag{43:10:4}
+\end{equation*}
+
+
+\section*{43:11 COMPLEX ARGUMENT}
+Figure 43-2 portrays the (complete) gamma function of complex variable $v+i \mu$. Note that all the poles of $\Gamma(\nu+i \mu)$ lie along the nonpositive reaches of the real axis, $\mu=0$. The real and imaginary components of the complexvalued function are contained in the formulation\\
+\includegraphics[max width=\textwidth, alt={}, center]{6beab7fc-8a80-42ac-b292-ed0353651192-09_915_1666_277_227}
+
+43:11:1\\
+where
+
+43:11:2
+
+$$
+\theta=\mu \psi(v)+\sum_{j=0}^{\infty} \frac{\mu}{j+v}-\arctan \left(\frac{\mu}{j+v}\right)
+$$
+
+Here $\psi$ is the digamma function [Chapter 44]. Tables from which $\Gamma(v+i \mu)$ may be evaluated are given by Abramowitz and Stegun [pages 277-287]. It follows from 43:11:1 that the product $\Gamma(v+i \mu) \Gamma(v-i \mu)$ is real; special cases are
+
+
+\begin{equation*}
+\Gamma(1+i \mu) \Gamma(1-i \mu)=\pi \mu \operatorname{csch}(\pi \mu) \tag{43:11:3}
+\end{equation*}
+
+
+and
+
+
+\begin{equation*}
+\Gamma(1 / 2+i \mu) \Gamma(1 / 2-i \mu)=\pi \operatorname{sech}(\pi \mu) \tag{43:11:4}
+\end{equation*}
+
+
+For purely imaginary argument
+
+
+\begin{equation*}
+\Gamma(i \mu)=\sqrt{\frac{\pi}{\mu} \operatorname{csch}(\pi \mu)}[\sin (\theta)-i \cos (\theta)] \quad \theta=-\gamma \mu+\sum_{j=1}^{\infty} \frac{\mu}{j}-\arctan \left(\frac{\mu}{j}\right) \tag{43:11:5}
+\end{equation*}
+
+
+where $\gamma$ is Euler's constant [Section 1:7].
+
+\section*{43:12 GENERALIZATIONS}
+The (complete) gamma function is a special case of the incomplete gamma function $\gamma(v, x)$ and of its complement $\Gamma(v, x)$
+
+
+\begin{equation*}
+\Gamma(v)=\gamma(v, \infty) \quad \text { and } \quad \Gamma(v)=\Gamma(v, 0) \tag{43:12:1}
+\end{equation*}
+
+
+both of which are discussed in Chapter 45. These two incomplete functions sum to the complete gamma function 43:12:2
+
+$$
+\gamma(v, x)+\Gamma(v, x)=\Gamma(v)
+$$
+
+for all values of $x$.
+
+\section*{43:13 COGNATE FUNCTION: the complete beta function}
+Though it is also related to the functions in Chapters 2,\\
+\includegraphics[max width=\textwidth, alt={}, center]{6beab7fc-8a80-42ac-b292-ed0353651192-10_906_796_370_1140}\\
+6, 18, 44 and 45, the closest relative of the (complete) gamma function is the complete beta function $\mathrm{B}(v, \mu)$, also known as Euler's integral of the first kind or simply as the beta function. Not to be confused with the beta numbers [Chapter 3], it is defined by the Euler integral
+
+
+\begin{equation*}
+\mathrm{B}(v, \mu)=\int_{0}^{1} t^{v-1}(1-t)^{\mu-1} \mathrm{~d} t \quad v>0 \quad \mu>0 \tag{43:13:1}
+\end{equation*}
+
+
+and is related to the gamma function through
+
+
+\begin{equation*}
+\mathrm{B}(v, \mu)=\frac{\Gamma(v) \Gamma(\mu)}{\Gamma(v+\mu)} \tag{43:13:2}
+\end{equation*}
+
+
+The interchangeability $\mathrm{B}(\mu, v)=\mathrm{B}(v, \mu)$ is implicit in both these definitions and is evident in the symmetry of Figure 43-3. This is a diagram illustrating the "shape" of the function in a region close to the origin.
+
+As with the gamma function, the complete beta function may be expressed as a definite integral in many ways other than 43:13:1. These include
+
+
+\begin{equation*}
+\mathrm{B}(v, \mu)=\int_{0}^{1} \frac{t^{v-1}+t^{\mu-1}}{(1+t)^{v+\mu}} \mathrm{d} t=\int_{1}^{\infty} \frac{t^{v-1}+t^{\mu-1}}{(1+t)^{v+\mu}} \mathrm{d} t \quad v>0 \quad \mu>0 \tag{43:13:3}
+\end{equation*}
+
+
+and
+
+
+\begin{equation*}
+\mathrm{B}(v, \mu)=2 \int_{0}^{1} t^{2 v-1}\left(1-t^{2}\right)^{\mu-1} \mathrm{~d} t=2 \int_{0}^{\pi / 2} \sin ^{2 v-1}(t) \cos ^{2 \mu-1}(t) \mathrm{d} t \quad v>0 \quad \mu>0 \tag{43:13:4}
+\end{equation*}
+
+
+and extensive lists may be found in Gradshteyn and Ryzhik [Section 8.38] and in Magnus, Oberhettinger and Soni [page 7]. The integral representations of $\mathrm{B}(v, \mu)$ apply only when both arguments are positive, but relationship 43:13:2 is valid for any pair of real arguments, as is the infinite-product expression
+
+
+\begin{equation*}
+\mathrm{B}(v, \mu)=\prod_{j=0}^{\infty} \frac{(j+1)(v+\mu+j)}{(v+j)(\mu+j)} \tag{$43: 13: 5$}
+\end{equation*}
+
+
+There are numerous special cases of the beta function that apply when the two arguments have a particular relationship to each other. If $\nu$ and $\mu$ sum to zero, then
+
+
+\begin{equation*}
+\mathrm{B}(v,-v)= \begin{cases}(-1)^{v} /|v| & v= \pm 1, \pm 2, \pm 3, \cdots \\ \pm \infty & v=0 \\ 0 & \text { otherwise }\end{cases} \tag{$43: 13: 6$}
+\end{equation*}
+
+
+or if they sum to a negative integer $-n$, then
+
+
+\begin{equation*}
+\mathrm{B}(v,-v-n)=\left\{\begin{array}{ll}
+0 & v \text { not an integer } \\
+\frac{(-)^{n+v}(-v-n-1)!}{(n+1)_{-n-v}} & v=-n-1,-n-2,-n-3, \cdots \\
+\pm \infty & v=0,-1,-2, \cdots,-n \\
+\frac{(-)^{v}(v-1)!}{(n+1)_{v}} & v=1,2,3, \cdots
+\end{array}\right\} n=1,2,3, \cdots \tag{43:13:7}
+\end{equation*}
+
+
+The uppermost diagonal mostly yellow/green line in Figure 43-3 illustrates the formulas in 47:13:6, while the lines parallel to this are where 47:13:7 hold sway. If one of the arguments is a moiety, if the arguments sum to moiety, or if the two arguments are identical, then the following set of equalities applies to the beta function
+
+
+\begin{equation*}
+\frac{4^{v}}{2} \mathrm{~B}(v, v)=\cos (\pi v) \mathrm{B}(v, 1 / 2-v)=\mathrm{B}(1 / 2, v)=\sum_{j=0}^{\infty} \frac{(2 j-1)!!}{(2 j)!!(j+v)} \tag{43:13:8}
+\end{equation*}
+
+
+Some important particular values of the beta function are tabulated below
+
+\begin{center}
+\begin{tabular}[t]{|l|l|l|l|l|l|l|l|l|l|l|l|}
+\hline
+$\mu$ & B $\left(\frac{-5}{2}, \mu\right)$ & B(-2, μ) & B $\left(\frac{-3}{2}, \mu\right)$ & B(-1, μ) & B $\left(\frac{-1}{2}, \mu\right)$ & B $(0, \mu)$ & B $\left(\frac{1}{2}, \mu\right)$ & B $(1, \mu)$ & B $\left(\frac{3}{2}, \mu\right)$ & B $(2, \mu)$ & B $\left(\frac{5}{2}, \mu\right)$ \\
+\hline
+$\frac{5}{2}$ & 0 & $\pm \infty$ & $\pi$ & $\pm \infty$ & $-3 \pi / 2$ & $\pm \infty$ & $3 \pi / 8$ & $\frac{2}{15}$ & $\frac{3 \pi}{16}$ & 4/35 & $\frac{3 \pi}{128}$ \\
+\hline
+2 & $4 \pi / 3$ & $\frac{1}{2}$ & $\frac{4 \pi}{3}$ & $\pm \infty$ & -4 & $\pm \infty$ & $\frac{4}{3}$ & $\frac{1}{2}$ & $\frac{4}{15}$ & $\frac{1}{6}$ & 4/35 \\
+\hline
+$\frac{3}{2}$ & 0 & $\pm \infty$ & 0 & $\pm \infty$ & $-\pi$ & $\pm \infty$ & $\frac{3 \pi}{4}$ & $\frac{3}{8}$ & $\frac{\pi}{8}$ & 4/15 & $\frac{3 \pi}{16}$ \\
+\hline
+1 & -2 & $\frac{-1}{2}$ & $\frac{-2}{3}$ & -1 & -2 & $\pm \infty$ & 2 & 1 & $\frac{3}{8}$ & $\frac{1}{2}$ & $\frac{2}{15}$ \\
+\hline
+$\frac{1}{2}$ & 0 & $\pm \infty$ & 0 & $\pm \infty$ & 0 & $\pm \infty$ & $\pi$ & 2 & $3 \pi / 4$ & $\frac{4}{3}$ & $3 \pi / 8$ \\
+\hline
+0 & $\pm \infty$ & $\pm \infty$ & $\pm \infty$ & $\pm \infty$ & $\pm \infty$ & $\pm \infty$ & $\pm \infty$ & $\pm \infty$ & $\pm \infty$ & $\pm \infty$ & $\pm \infty$ \\
+\hline
+$\frac{-1}{2}$ & 0 & $\pm \infty$ & 0 & $\pm \infty$ & 0 & $\pm \infty$ & 0 & -2 & $-\pi$ & -4 & $-3 \pi / 2$ \\
+\hline
+\end{tabular}
+\end{center}
+
+and some others are $\mathrm{B}\left(\frac{1}{4}, \frac{1}{4}\right)=\sqrt{8} \pi g, \mathrm{~B}\left(\frac{1}{4}, \frac{3}{4}\right)=\sqrt{2} \pi$ and $\mathrm{B}\left(\frac{3}{4}, \frac{3}{4}\right)=\sqrt{2} / g$, where $g$ is Gauss's constant [Section 1:7]. Yet other particular values of the beta function may be found by combining definition 43:13:2 with the findings of Section 43:4. In carrying out this exercise, recognize that the quotient of two gamma functions, both of which are infinite, is generally finite. For example, in view of formula $43: 5: 6, \Gamma(-5) / \Gamma(0)=-1 / 120$.
+
+Though there are exceptions to the rule, it is generally true that the beta function is infinite if one (or both) of its arguments is a nonpositive integer. Likewise, it is generally true that if one (or both) of the arguments is a positive integer $n$, then the beta function reduces to an expression involving a binomial coefficient
+
+
+\begin{equation*}
+\mathrm{B}(v, n)=\frac{1}{v\binom{n+v-1}{n-1}} \tag{43:13:9}
+\end{equation*}
+
+
+though again, there are exceptions to this rule.\\
+Intrarelationships of complete beta functions, such as
+
+
+\begin{equation*}
+\mathrm{B}(v+1, \mu)=\frac{v}{v+\mu} \mathrm{B}(v, \mu)=\frac{v}{\mu} \mathrm{~B}(v, \mu+1) \tag{43:13:10}
+\end{equation*}
+
+
+as well as expansions, such as
+
+
+\begin{equation*}
+\mathrm{B}(v, \mu)=\frac{1}{v}+\frac{1-\mu}{1+v}+\frac{(1-\mu)(2-\mu)}{2(2+v)}+\cdots=\sum_{j=0}^{\infty} \frac{(1-\mu)_{j}}{j!(v+j)} \quad \mu>0 \tag{43:13:11}
+\end{equation*}
+
+
+and infinite sums, such as
+
+
+\begin{equation*}
+\mathrm{B}(v, \mu)+\mathrm{B}(v+1, \mu)+\mathrm{B}(v+2, \mu)+\cdots=\sum_{j=0}^{\infty} \mathrm{B}(v+j, \mu)=\mathrm{B}(v, \mu-1) \tag{43:13:12}
+\end{equation*}
+
+
+may be established via the equation 43:13:2.\\
+Equator's complete beta function routine (keyword Beta) first checks for the special cases outlined in equations 43:13:6 and 43:13:7 and sets the value of the function appropriately. If none of those conditions is met, and one or both of the arguments is a nonpositive integer, then Equator returns $\pm \infty$. For all other values of the arguments, Equator relies on the identity 43:13:2 to generate numerical values of the beta function.
+
+\section*{43:14 RELATED TOPIC: function synthesis}
+The (complete) gamma function (or its special case, the factorial) is preeminent as a component of coefficients of power series expansions of the functions of this Atlas. The majority of these functions may be regarded as derived from one of four fundamental functions, namely those whose power-series expansions are
+
+
+\begin{equation*}
+\sum_{j=0}^{\infty} \frac{x^{j}}{\Gamma^{2}(j+1)}, \quad \sum_{j=0}^{\infty} \frac{x^{j}}{\Gamma(j+1)}, \quad \sum_{j=0}^{\infty} x^{j}, \text { or } \sum_{j=0} \Gamma(j+1) x^{j} \tag{43:14:1}
+\end{equation*}
+
+
+Because $j$ here is a nonnegative integer, the gamma function $\Gamma(j+1)$ is equal to $j!$ or $(1)_{j}$ and it is the latter Pochhammer notation [Chapter 18] that is most convenient for our present purpose. The four fundamental functions, or prototypes, are:
+
+
+\begin{equation*}
+\sum_{j=0}^{\infty} \frac{x^{j}}{\Gamma^{2}(j+1)}=\sum_{j=0}^{\infty} \frac{1}{(1)_{j}(1)_{j}} x^{j}= \begin{cases}\mathrm{I}_{0}(2 \sqrt{x}) & x \geq 0 \\ \mathrm{~J}_{0}(2 \sqrt{-x}) & x \leq 0\end{cases} \tag{43:14:2}
+\end{equation*}
+
+
+
+\begin{equation*}
+\sum_{j=0}^{\infty} \frac{x^{j}}{\Gamma(j+1)}=\sum_{j=0}^{\infty} \frac{1}{(1)_{j}} x^{j}=\exp (x) \tag{43:14:3}
+\end{equation*}
+
+
+
+\begin{equation*}
+\sum_{j=0}^{\infty} x^{j}=\frac{1}{1-x} \quad|x|<1 \tag{43:14:4}
+\end{equation*}
+
+
+and the asymptotic Euler function,
+
+
+\begin{equation*}
+\sum_{j=0} \Gamma(j+1) x^{j}=\sum_{j=0}(1)_{j} x^{j} \sim \frac{1}{x} \exp \left(\frac{-1}{x}\right) \operatorname{Ei}\left(\frac{1}{x}\right) \quad x \text { small } \tag{43:14:5}
+\end{equation*}
+
+
+The zero-order Bessel and modified Bessel functions, $\mathrm{J}_{0}$ and $\mathrm{I}_{0}$, are treated in Chapters 52 and 49 respectively; the exponential integral function Ei is the subject of Chapter 37.
+
+The four prototype functions specified in equations 43:14:2-5 have been termed basis hypergeometric functions, or prototype hypergeometric functions. This is because, in the terminology introduced in Section 18:14, they are the simplest members of four families characterized by the difference $L-K$. These latter numbers, $L$ and $K$, are the integers that specify the numbers of Pochhammer polynomials present in the denominator and numerator, respectively, of the hypergeometric representation. Thus, for example, $\exp (x)$, with one denominatorial Pochhammer\\
+term and none in its numerator, is the simplest member of the $L=K+1$ family of hypergeometric functions. It is the task of the present section to demonstrate that any two hypergeometric that share the same value of $L-K$ can be interconverted, one to the other. In particular, any hypergeometric function may be formed from its own basis function. For example, any of the functions in Table 18-3 or 18-4 can be formed from the exponential function. This process, which is termed "synthesis", was first described in the literature of the fractional calculus [Oldham and Spanier, Chapter 9].
+
+We represent the overall synthetic process by the symbol $\xrightarrow{\alpha}$ where $\alpha$ and $\beta$ are unequal real numbers each of which may be a positive integer or any fractional number, positive or negative. The net effect of this operation is to introduce the Pochhammer polynomial $(\alpha)_{j}$ into the function's list of numeratorial factors and $(\beta)_{j}$ into its denominatorial roster; for example:
+
+
+\begin{equation*}
+\sum_{j=0}^{\infty} \frac{(a)_{j}}{\left(c_{1}\right)_{j}\left(c_{2}\right)_{j}} x^{j} \xrightarrow{\alpha} \sum_{j=0}^{\infty} \frac{(a)_{j}(\alpha)_{j}}{\left(c_{1}\right)_{j}\left(c_{2}\right)_{j}(\beta)_{j}} x^{j} \tag{43:14:6}
+\end{equation*}
+
+
+This is accomplished by three operations applied sequentially to any hypergeometric function:\\
+(i) multiply the input function by $x^{\alpha-1} / \Gamma(\alpha)$;\\[0pt]
+(ii) apply the differintegration [Section 12:14] operator $\mathrm{d}^{\alpha-\beta} / \mathrm{d} x^{\alpha-\beta}$, and;\\
+(iii) divide by $x^{\beta-1} / \Gamma(\beta)$.\\
+These three steps conspire to achieve the sought goal:\\
+43:14:7 $\sum_{j=0}^{\infty} \frac{(a)_{j} x^{j}}{\left(c_{1}\right)_{j}\left(c_{2}\right)_{j}} \xrightarrow{(\mathrm{i})} \frac{1}{\Gamma(\alpha)_{j}} \sum_{j=0}^{\infty} \frac{(a)_{j} x^{j+\alpha-1}}{\left(c_{1}\right)_{j}\left(c_{2}\right)_{j}} \xrightarrow{(\mathrm{ii})} \frac{1}{\Gamma(\beta)} \sum_{j=0}^{\infty} \frac{(a)_{j}(\alpha)_{j} x^{j+\beta-1}}{\left(c_{1}\right)_{j}\left(c_{2}\right)_{j}(\beta)_{j}} \xrightarrow{\text { (iii) }} \sum_{j=0}^{\infty} \frac{(a)_{j}(\alpha)_{j} x^{j}}{\left(c_{1}\right)_{j}\left(c_{2}\right)_{j}(\beta)_{j}}$\\[0pt]
+Equation 18:14:18 is the key to understanding step (ii). A straightforward example is the synthesis of Dawson's integral [Chapter 42] from the exponential function.
+
+
+\begin{equation*}
+\exp (x)=\sum_{j=0}^{\infty} \frac{1}{(1)_{j}} x^{j} \xrightarrow[3 / 2]{1} \sum_{j=0}^{\infty} \frac{1}{(3 / 2)_{j}} x^{j}=\frac{\exp (x)}{\sqrt{x}} \operatorname{daw}(\sqrt{x}) \tag{43:14:8}
+\end{equation*}
+
+
+Notice that we refer to this process as a synthesis "of Dawson's integral" even though there is a multiplier, here $\exp (x) / \sqrt{x}$, also present and even though the product is daw $(\sqrt{x})$, not $\operatorname{daw}(x)$.
+
+At first sight, synthesis appears to increase the complement of denominatorial and numeratorial parameters, each by unity, but this is not invariable so because $\alpha$ and/or $\beta$ may be chosen to match a preexisting parameter, resulting in cancellation. An example is provided by the synthesis
+
+
+\begin{equation*}
+\frac{\sin (2 \sqrt{x})}{2 \sqrt{x}}=\sum_{j=0}^{\infty} \frac{1}{(1)_{j}(3 / 2)_{j}}(-x)^{j} \xrightarrow[3 / 2]{ } \sum_{j=0}^{\infty} \frac{1}{(3 / 2)_{j}(3 / 2)_{j}}(-x)^{j}=\frac{\pi \mathrm{h}_{0}(2 \sqrt{x})}{4 \sqrt{x}} \tag{43:14:9}
+\end{equation*}
+
+
+of a Struve function [Chapter 57]. The difference $L-K$ always remains constant in a synthetic procedure, though the individual $L$ and $K$ integers may increase, remain the same, or even decrease.
+
+It is necessary to ensure that the hypergeometric variable matches that used in the synthetic process, which is $x$ in all our examples throughout the Atlas, before invoking synthesis. Therefore function arguments may need adjustment. For example, in synthesizing the cosine function from the zero-order Bessel function, the synthetic operation acts on a function of argument $2 \sqrt{x}$
+
+
+\begin{equation*}
+\mathrm{J}_{0}(2 \sqrt{x}) \xrightarrow[1 / 2]{1} \cos (2 \sqrt{x}) \tag{43:14:10}
+\end{equation*}
+
+
+Alternatively, of course, one can synthesize $\cos (x)$ from $\mathrm{J}_{0}(x)$ by adopting $x^{2} / 4$ as the synthetic variable.\\
+Sometimes more than one synthetic step is needed to create the sought function from the prototypical basis function, as in the example
+
+
+\begin{equation*}
+\frac{1}{1-x} \xrightarrow[1]{-1 / 2} \sqrt{1-x} \xrightarrow[1]{1 / 2} \frac{2}{\pi} \mathrm{E}(\sqrt{x}) \tag{43:14:11}
+\end{equation*}
+
+
+which leads to a complete elliptic integral of the second kind [Chapter 61]. This example will serve to illustrate that two or more synthetic routes may lead to the same destination:
+
+
+\begin{equation*}
+\frac{1}{1-x} \xrightarrow[3 / 2]{\frac{1}{2}} \xrightarrow[{\sqrt{x}}]{\underset{1}{\operatorname{artanh}(\sqrt{x})}} \xrightarrow[{\sqrt{1-x}}]{\frac{3}{2}} \xrightarrow[1]{-1 / 2} \frac{2}{\pi} \mathrm{E}(\sqrt{x}) \tag{43:14:12}
+\end{equation*}
+
+
+Notice in equations 43:14:2-5 that a limitation sometimes exists on the magnitude of the variable. Thus, in the $L=K$ family of hypergeometric functions, $x$ must have a magnitude of less than unity, and this restriction therefore transfers to the corresponding syntheses, such as those in the two previous equations. The restriction is most telling in the $L=K-1$ family for here the hypergeometric series are asymptotic and the corresponding syntheses, such as that generating the error function complement
+
+
+\begin{equation*}
+\frac{-1}{x} \exp \left(\frac{1}{x}\right) \operatorname{Ei}\left(\frac{-1}{x}\right) \xrightarrow[1 / 2]{1} \sqrt{\frac{\pi}{x}} \exp \left(\frac{1}{x}\right) \operatorname{erfc}\left(\frac{1}{\sqrt{\mathrm{x}}}\right) \tag{43:14:13}
+\end{equation*}
+
+
+are valid only in the limit of small $x$.\\[0pt]
+There exist several differintegration algorithms for zero lower limit [Oldham and Spanier, Chapter 8], though most are restricted to limited ranges of the differintegration order $\mu$. One that is more versatile than most, and without undue complexity, is the Grünwald algorithm
+
+
+\begin{equation*}
+\frac{\mathrm{d}^{\mu}}{\mathrm{d} x^{\mathrm{H}}} \mathrm{f}(x) \approx\left(\frac{J}{x}\right)^{\mu} \sum_{j=0}^{J-1} \frac{(-\mu)_{j}}{j!} \mathrm{f}\left(\frac{J-j}{J} x\right) \tag{43:14:14}
+\end{equation*}
+
+
+that uses a large number, $J$, of evenly spaced data points in the range $x / J$ to $x$. Such an algorithm permits differintegration to be carried out numerically. This algorithm may be incorporated into a scheme that implements function synthesis, permitting the synthetic operation
+
+
+\begin{equation*}
+\mathrm{f}(x) \xrightarrow[\beta]{\alpha} \mathrm{g}(x) \tag{43:14:15}
+\end{equation*}
+
+
+to be carried out numerically, too, as well as algebraically When the three steps specified in 43:14:7 are combined into a single operation, with the differintegration step implemented through the 43:14:14 algorithm, one arrives at
+
+
+\begin{equation*}
+\mathrm{g}(x) \approx \frac{\Gamma(\beta)}{J^{\beta-1} \Gamma(\alpha)} \sum_{j=1}^{J} \frac{(\beta-\alpha)_{J-j}}{(J-j)!} j^{\alpha-1} \mathrm{f}\left(\frac{j x}{J}\right) \tag{43:14:16}
+\end{equation*}
+
+
+This last expression is exact in the $J \rightarrow \infty$ limit. Though it often delivers a close approximation when $J$ is a sufficiently large positive integer, the formula is unsuitable for calculating precise numerical values of $\mathrm{g}(x)$. Moreover, this algorithm may occasionally fail totally. A case in point is provided in Section 61:3. Whereas synthesis 61:3:6 may be implemented through algorithm 43:14:16, synthesis 61:3:7 cannot be. The failure stems from the lack of differintegrability of an intermediate function.
+
+
+\end{document}

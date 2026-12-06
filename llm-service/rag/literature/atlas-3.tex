@@ -1,0 +1,1040 @@
+\documentclass[10pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage[version=4]{mhchem}
+\usepackage{stmaryrd}
+\usepackage{graphicx}
+\usepackage[export]{adjustbox}
+\graphicspath{ {./images/} }
+\usepackage{mathrsfs}
+\usepackage{caption}
+
+\title{THE MODIFIED BESSEL FUNCTIONS $\mathbf{I}_{\boldsymbol{n}} \boldsymbol{(} \boldsymbol{x} \boldsymbol{)}$ OF INTEGER ORDER }
+
+\author{}
+\date{}
+
+
+\begin{document}
+\maketitle
+\captionsetup{singlelinecheck=false}
+\section*{CHAPTER 49}
+These functions are the simplest of the cylinder functions, a large group of important functions, the tortured nomenclature of which is explained in Section 49:14. In the present chapter we address only those modified Bessel functions that have orders of $0,1,2, \cdots$, whereas the next chapter considers all orders, positive and negative, integer and noninteger. The present functions are, therefore, just special cases of the function to which Chapter 50 is devoted and they obey the same general rules. Nevertheless, it is appropriate to devote a separate chapter to $\mathrm{I}_{0}(x)$, $\mathrm{I}_{1}(x), \mathrm{I}_{2}(x)$, etc., because of their prime importance in applications. Moreover, this chapter will concentrate on $\mathrm{I}_{0}(x)$ and $\mathrm{I}_{1}(x)$ because, as detailed in Section 49:5, all other $\mathrm{I}_{n}(x)$ functions can be expressed in terms of the first two family members.
+
+\section*{49:1 NOTATION}
+The symbol $\mathrm{I}_{n}(x)$ is standard for a modified Bessel function of order $n$ and argument $x$. The name hyperbolic Bessel function is a common alternative, with Basset function occasionally encountered.
+
+\section*{49:2 BEHAVIOR}
+Figure 49-1 shows that modified Bessel functions of positive integer order increase rapidly with their argument $x$, but decrease steadily with order $n$.
+
+In accord with 49:5:2, modified Bessel functions of negative integer order are identical with their positiveordered counterparts and hence the former are not specifically mentioned in this chapter.
+
+\section*{49:3 DEFINITIONS}
+All the definitions cited in Section 50:3 apply when $v$ is a positive integer or zero. In addition, there are several definitions unique to integer orders of modified Bessel functions and especially to $\mathrm{I}_{0}(x)$ and $\mathrm{I}_{1}(x)$. Because of 49:5:2,\\
+\includegraphics[max width=\textwidth, alt={}, center]{64563882-3f55-4c01-ad67-d024458fff39-02_832_1599_272_261}\\
+the solutions given in 50:3:4-6 do not provide a complete solution to the differential equations reported there. For a complete solution when $v=n$, each $\mathrm{I}_{-v}$ term in those solutions is to be replaced by the corresponding $\mathrm{K}_{n}$, as in equations 51:3:7-9.
+
+Modified Bessel functions of integer order may be defined through a number of generating functions, including
+
+
+\begin{equation*}
+\exp \left(x \frac{1+t^{2}}{2 t}\right)=\sum_{j=-\infty}^{\infty} \mathrm{I}_{j}(x) t^{j}=\mathrm{I}_{0}(x)+\sum_{j=1}^{\infty} \mathrm{I}_{j}(x)\left[t^{j}+t^{-j}\right]=\mathrm{I}_{0}(x)+\mathrm{I}_{1}(x)\left[\frac{1+t^{2}}{t}\right]+\mathrm{I}_{2}(x)\left[\frac{1+t^{4}}{t^{2}}\right]+\cdots \tag{49:3:1}
+\end{equation*}
+
+
+and
+
+
+\begin{equation*}
+\exp (x \cos (\theta))=\sum_{j=-\infty}^{\infty} \mathrm{I}_{j}(x) \cos (j \theta)=\mathrm{I}_{0}(x)+2 \mathrm{I}_{1}(x) \cos (\theta)+2 \mathrm{I}_{2}(x) \cos (2 \theta)+\cdots \tag{49:3:2}
+\end{equation*}
+
+
+The integral definitions
+
+
+\begin{equation*}
+\mathrm{I}_{n}(x)=\frac{1}{\pi} \int_{0}^{\pi} \cos (n \theta) \exp (x \cos (\theta)) \mathrm{d} \theta=\frac{x^{n}}{(2 n-1)!!\pi} \int_{0}^{\pi} \sin ^{2 n}(\theta) \exp (x \cos (\theta)) \mathrm{d} \theta \tag{49:3:3}
+\end{equation*}
+
+
+apply for all integer orders and, in addition, there are several, such as
+
+
+\begin{equation*}
+\mathrm{I}_{0}(x)=\frac{1}{2 \pi} \int_{0}^{2 \pi} \exp ( \pm x \sin (\theta)) \mathrm{d} \theta=\frac{1}{\pi} \int_{0}^{\pi} \cosh (x \sin (\theta)) \mathrm{d} \theta=\frac{1}{\pi} \int_{0}^{\pi} \cosh (x \cos (\theta)) \mathrm{d} \theta \tag{49:3:4}
+\end{equation*}
+
+
+and
+
+
+\begin{equation*}
+\mathrm{I}_{1}(x)=\frac{1}{\pi x} \int_{0}^{2 x} \frac{(x-t) \exp (x-t)}{\sqrt{2 x t-t^{2}}} \mathrm{~d} t \tag{49:3:5}
+\end{equation*}
+
+
+that apply solely to the $n=0$ or 1 cases. Definite integrals involving an angular integration variable, such as those in 49:3:4, may be adapted, as in
+
+
+\begin{equation*}
+\mathrm{I}_{0}(x)=\frac{2}{\pi} \int_{0}^{1} \frac{\cosh (x t)}{\sqrt{1-t^{2}}} \mathrm{~d} t \tag{49:3:6}
+\end{equation*}
+
+
+and
+
+
+\begin{equation*}
+\mathrm{I}_{1}(x)=\frac{2 x}{\pi} \int_{0}^{1} \sqrt{1-t^{2}} \cosh (x t) \mathrm{d} t \tag{49:3:7}
+\end{equation*}
+
+
+to a hyperbolic integrand.\\
+Any modified Bessel function of positive integer order may be generated from its predecessor by a definite integration such as
+
+
+\begin{equation*}
+\mathrm{I}_{1}(x)=x \int_{0}^{1} t \mathrm{I}_{0}(x t) \mathrm{d} t, \quad \mathrm{I}_{2}(x)=x \int_{0}^{1} t^{2} \mathrm{I}_{1}(x t) \mathrm{d} t, \quad \mathrm{I}_{3}(x)=x \int_{0}^{1} t^{3} \mathrm{I}_{2}(x t) \mathrm{d} t, \quad \text { etc. } \tag{49:3:8}
+\end{equation*}
+
+
+Modified Bessel functions of orders 0 and 1 are generated by the operations of semiintegration or semidifferentiation [Section 12:14] applied to functions involving exponentials [Chapter 26]
+
+
+\begin{equation*}
+\mathrm{I}_{0}(x)=\frac{\exp (-x)}{\sqrt{\pi}} \frac{\mathrm{d}^{-1 / 2}}{\mathrm{~d} x^{-1 / 2}} \frac{\exp (2 x)}{\sqrt{x}} \tag{49:3:9}
+\end{equation*}
+
+
+
+\begin{equation*}
+\mathrm{I}_{1}(x)+\mathrm{I}_{0}(x)=\frac{\exp (-x)}{\sqrt{\pi}} \frac{\mathrm{d}^{1 / 2}}{\mathrm{~d} x^{1 / 2}} \frac{\exp (2 x)}{\sqrt{x}} \tag{49:3:10}
+\end{equation*}
+
+
+hyperbolic functions [Chapter 28]
+
+
+\begin{equation*}
+\mathrm{I}_{0}(\sqrt{x})=\frac{2}{\sqrt{\pi}} \frac{\mathrm{~d}^{1 / 2}}{\mathrm{~d} x^{1 / 2}} \sinh (\sqrt{x})=\frac{1}{\sqrt{\pi}} \frac{\mathrm{~d}^{-1 / 2}}{\mathrm{~d} x^{-1 / 2}} \frac{\cosh (\sqrt{x})}{\sqrt{x}} \tag{49:3:11}
+\end{equation*}
+
+
+
+\begin{equation*}
+\mathrm{I}_{1}(\sqrt{x})=\frac{1}{\sqrt{\pi x}} \frac{\mathrm{~d}^{-1 / 2}}{\mathrm{~d} x^{-1 / 2}} \sinh (\sqrt{x})=2 \sqrt{\frac{x}{\pi}} \frac{\mathrm{~d}^{1 / 2}}{\mathrm{~d} x^{1 / 2}} \frac{\cosh (\sqrt{x})}{\sqrt{x}} \tag{49:3:12}
+\end{equation*}
+
+
+or error functions [Chapter 40]
+
+
+\begin{equation*}
+\mathrm{I}_{0}(x)=\frac{\exp (x)}{\sqrt{2}} \frac{\mathrm{~d}^{1 / 2}}{\mathrm{~d} x^{1 / 2}} \operatorname{erf}(\sqrt{2 x}) \tag{49:3:13}
+\end{equation*}
+
+
+
+\begin{equation*}
+\mathrm{I}_{1}(x)=\frac{\exp (x)}{x} \frac{\mathrm{~d}^{-1 / 2}}{\mathrm{~d} x^{-1 / 2}}\left\{\frac{\operatorname{erf}(\sqrt{2 x})}{\sqrt{8}}-\frac{\sqrt{x} \exp (-2 x)}{\sqrt{\pi}}\right\} \tag{49:3:14}
+\end{equation*}
+
+
+Modified Bessel functions of positive integer orders may be synthesized [Section 43:14] from the zero-order instance by
+
+
+\begin{equation*}
+\mathrm{I}_{0}(2 \sqrt{x}) \xrightarrow[n+1]{ } \frac{n!}{x^{n / 2}} \mathrm{I}_{n}(2 \sqrt{x}) \tag{49:3:15}
+\end{equation*}
+
+
+\section*{49:4 SPECIAL CASES}
+There are none. Be aware that, despite their integer subscripts, the modified spherical Bessel functions $\mathrm{i}_{n}(x)$ [Section 28:13] do not correspond to modified Bessel functions of integer order, but to those having an order equal to half an odd integer.
+
+\section*{49:5 INTRARELATIONSHIPS}
+The argument-reflection formula
+
+
+\begin{equation*}
+\mathrm{I}_{n}(-x)=(-)^{n} \mathrm{I}_{n}(x) \quad n=0, \pm 1, \pm 2, \cdots \tag{49:5:1}
+\end{equation*}
+
+
+shows that the modified Bessel functions are even or odd according to the parity of their integer orders, as is also evident in Figure 49-1. The order-reflection formula
+
+
+\begin{equation*}
+\mathrm{I}_{-n}(x)=\mathrm{I}_{n}(x) \quad n=0, \pm 1, \pm 2, \cdots \tag{49:5:2}
+\end{equation*}
+
+
+asserts that modified Bessel functions of negative order merely duplicate their positive-ordered brethren, provided that the order is an integer.
+
+Sufficient applications of the recursion formula
+
+
+\begin{equation*}
+\mathrm{I}_{n+1}(x)=\frac{-2 n}{x} \mathrm{I}_{n}(x)+\mathrm{I}_{n-1}(x) \quad n=0, \pm 1, \pm 2, \cdots \tag{49:5:3}
+\end{equation*}
+
+
+permit any modified Bessel function of integer order to be expressed in terms of $\mathrm{I}_{0}(x)$ and $\mathrm{I}_{1}(x)$. The general formula may be written
+
+
+\begin{equation*}
+\mathrm{I}_{n}(x)=\mathrm{Wi}_{n}^{(0)}(x) \mathrm{I}_{0}(x)+\mathrm{Wi}_{n}^{(1)}(x) \mathrm{I}_{1}(x) \quad n=2,3,4, \cdots \tag{49:5:4}
+\end{equation*}
+
+
+where the Wi weighting functions are the polynomials are listed below that differ from the Lommel polynomials, discussed in Section 52:5 only by having different sign patterns.
+
+\begin{center}
+\begin{tabular}[t]{|l|l|l|l|l|l|l|}
+\hline
+ & $n=2$ & $n=3$ & $n=4$ & $n=5$ & $n=6$ & $n=7$ \\
+\hline
+$\mathrm{Wi}_{n}^{(0)}(x)$ & 1 & $\frac{-4}{x}$ & $1+\frac{24}{x^{2}}$ & $\frac{-12}{x}-\frac{192}{x^{3}}$ & $1+\frac{144}{x^{2}}+\frac{1920}{x^{4}}$ & $\frac{-24}{x}-\frac{1920}{x^{3}}-\frac{23040}{x^{5}}$ \\
+\hline
+$\mathrm{Wi}_{n}^{(1)}(x)$ & $\frac{-2}{x}$ & $1+\frac{8}{x^{2}}$ & $\frac{-8}{x}-\frac{48}{x^{3}}$ & $1+\frac{72}{x^{2}}+\frac{384}{x^{4}}$ & $\frac{-18}{x}-\frac{768}{x^{3}}-\frac{3840}{x^{5}}$ & $1+\frac{288}{x^{2}}+\frac{9600}{x^{4}}+\frac{46080}{x^{6}}$ \\
+\hline
+\end{tabular}
+\end{center}
+
+The right-hand side of the argument-multiplication formula
+
+49:5:5
+
+$$
+\mathrm{I}_{n}(b x)=b^{n} \sum_{j=0}^{\infty}\left(\frac{b^{2}-1}{2}\right)^{j} \frac{x^{j}}{j!} \mathrm{I}_{j+n}(x) \quad n=0,1,2, \cdots
+$$
+
+is an infinite series. The multiplier $b$ is unrestricted but setting $b=\sqrt{3}$ or $\sqrt{5}$ gives series that are particularly simple. Other sums of modified Bessel functions of integer orders are
+
+
+\begin{gather*}
+\frac{1}{2} \mathrm{I}_{0}(x)+\mathrm{I}_{2}(x)+\mathrm{I}_{4}(x)+\mathrm{I}_{6}(x)+\cdots=\frac{1}{2} \cosh (x)  \tag{49:5:6}\\
+\mathrm{I}_{1}(x)+\mathrm{I}_{3}(x)+\mathrm{I}_{5}(x)+\cdots=\frac{1}{2} \sinh (x) \tag{49:5:7}
+\end{gather*}
+
+
+and
+
+
+\begin{equation*}
+\frac{\mathrm{I}_{2}(x)}{2}+\frac{\mathrm{I}_{4}(x)}{4}+\frac{\mathrm{I}_{6}(x)}{6}+\cdots=\frac{\mathrm{K}_{0}(x)+\left\{\gamma+\ln \left(\frac{1}{2} x\right)\right\} \mathrm{I}_{0}(x)}{4} \tag{49:5:8}
+\end{equation*}
+
+
+and yet others arise by setting $t=1$ or $t=-1$ in 49:3:1 or $\theta=\pi / 2$ or $\pi$ in 49:3:2. Euler's number $\gamma$ [Chapter 1] occurs in formula 49:5:8, as does the zero-order case $\mathrm{K}_{0}$ of the Macdonald function [Chapter 51].
+
+\section*{49:6 EXPANSIONS}
+The power series, which may be written in terms of factorials or hypergeometrically,
+
+
+\begin{equation*}
+\mathrm{I}_{n}(x)=\left(\frac{x}{2}\right)^{n} \sum_{j=0}^{\infty} \frac{\left(x^{2} / 4\right)^{j}}{j!(j+n)!}=\frac{\left(\frac{1}{2} x\right)^{n}}{n!} \sum_{j=0}^{\infty} \frac{1}{(1)_{j}(n+1)_{j}}\left(\frac{x^{2}}{4}\right)^{j} \quad n=0,1,2, \cdots \tag{49:6:1}
+\end{equation*}
+
+
+converges with alacrity. For $n=0,1,2$, and 3 the first few terms in the series are
+
+\begin{center}
+\begin{tabular}[t]{|l|l|l|l|}
+\hline
+$\mathrm{I}_{0}(x)$ & $\mathrm{I}_{1}(x)$ & $\mathrm{I}_{2}(x)$ & $\mathrm{I}_{3}(x)$ \\
+\hline
+$1+\frac{x^{2}}{4}+\frac{x^{4}}{64}+\frac{x^{6}}{2304}+\cdots$ & $\frac{x}{2}+\frac{x^{3}}{16}+\frac{x^{5}}{384}+\frac{x^{7}}{18432}+\cdots$ & $\frac{x^{2}}{8}+\frac{x^{4}}{96}+\frac{x^{6}}{3072}+\frac{x^{8}}{184320}+\cdots$ & $\frac{x^{3}}{48}+\frac{x^{5}}{768}+\frac{x^{7}}{30720}+\cdots$ \\
+\hline
+\end{tabular}
+\end{center}
+
+Asymptotic expansions for $\mathrm{I}_{n}(x)$ follow by replacement of $v$ in 50:6:2 by $n$. Each can be written as a hypergeometric function [Section 18:14] or in terms of factorials. The $n=0$ and $n=1$ cases are
+
+
+\begin{equation*}
+\mathrm{I}_{0}(x) \sim \frac{\exp (x)}{\sqrt{2 \pi x}}\left[1+\frac{1}{8 x}+\frac{9}{128 x^{2}}+\cdots\right]=\frac{\exp (x)}{\sqrt{2 \pi x}} \sum_{j=0}^{\infty} \frac{\left(\frac{1}{2}\right)_{j}\left(\frac{1}{2}\right)_{j}}{(1)_{j}}\left(\frac{1}{2 x}\right)^{j}=\frac{\exp (x)}{\sqrt{2 \pi x}} \sum_{j=0}^{\infty} \frac{[(2 j)!]^{2}}{[j!]^{3}}\left(\frac{1}{32 x}\right)^{j} \tag{49:6:2}
+\end{equation*}
+
+
+and
+
+
+\begin{equation*}
+\mathrm{I}_{1}(x) \sim \frac{\exp (x)}{\sqrt{2 \pi x}}\left[1-\frac{3}{8 x}-\frac{15}{128 x^{2}}+\cdots\right]=\frac{\exp (x)}{\sqrt{2 \pi x}} \sum_{j=0}^{\infty} \frac{\left(\frac{-1}{2}\right)_{j}\left(\frac{3}{2}\right)_{j}}{(1)_{j}}\left(\frac{1}{2 x}\right)^{j}=\frac{\exp (x)}{\sqrt{2 \pi x}} \sum_{j=0}^{\infty} \frac{[(2 j+1)!!]^{2}}{j!\left(1-4 j^{2}\right)}\left(\frac{1}{8 x}\right)^{j} \tag{49:6:3}
+\end{equation*}
+
+
+being valid as $x \rightarrow \infty$.
+
+\section*{49:7 PARTICULAR VALUES}
+All modified Bessel functions of integer order, except $\mathrm{I}_{0}(x)$, take the value zero at $x=0$ and have no other zeros. $\mathrm{I}_{0}(x)$ equals unity at $x=0$ and, when its argument is 2, equals the special number
+
+
+\begin{equation*}
+\mathrm{I}_{0}(2)=\sum_{j=0}^{\infty}\left(\frac{1}{j!}\right)^{2}=2.27958530233607 \tag{49:7:1}
+\end{equation*}
+
+
+\section*{49:8 NUMERICAL VALUES}
+An elegant method of calculating values of modified Bessel functions of integer order is based on the property that, for a given argument $x$, the ratio $R_{j}$ of the values of two modified Bessel functions of successive orders and identical arguments obeys the very simple recursion
+
+
+\begin{equation*}
+R_{j-1}=\frac{1}{R_{j}+(2 j / x)} \quad \text { where } \quad R_{j}=\frac{\mathrm{I}_{j+1}(x)}{\mathrm{I}_{j}(x)} \tag{49:8:1}
+\end{equation*}
+
+
+This is a consequence of formula 49:5:3. Starting from the crude estimate $R_{J} \approx 2(J+1) / x$ of this ratio for a sufficiently large $J$, and employing 49:8:1 repeatedly, one may then develop the formula
+
+
+\begin{equation*}
+\mathrm{I}_{n}(x)=\frac{R_{n-1} R_{n-2} \cdots R_{1} R_{0} \exp (x)}{\left(\left(\left(\cdots\left(\left(R_{J}+1\right) R_{J-1}+1\right) R_{J-2}+\cdots 1\right) R_{2}+1\right) R_{1}+1\right) 2 R_{0}+1} \tag{49:8:2}
+\end{equation*}
+
+
+to calculate $\mathrm{I}_{n}(x)$. This formula, which is an adaptation of Miller's method [Section 52:8], has its basis in the $t=1$ version of equation 49:3:1.
+
+The Miller method is not employed by Equator. The modified Bessel function routine (keyword I) described in Section 50:8, which caters to both noninteger and integer orders, is used. The $\mathrm{I}_{v}$ and $\mathrm{I}_{n}$ routines are identical.
+
+\section*{49:9 LIMITS AND APPROXIMATIONS}
+All modified Bessel functions approach the same limit at large positive arguments
+
+
+\begin{equation*}
+\mathrm{I}_{n}(x \rightarrow \infty) \rightarrow \frac{\exp (x)}{\sqrt{2 \pi x}} \tag{49:9:1}
+\end{equation*}
+
+
+irrespective of their order, whereas they behave as power functions at small arguments
+
+
+\begin{equation*}
+\mathrm{I}_{n}(x \rightarrow 0) \rightarrow \frac{1}{n!}\left(\frac{x}{2}\right)^{n} \tag{49:9:2}
+\end{equation*}
+
+
+\section*{49:10 OPERATIONS OF THE CALCULUS}
+Although all the formulas of Section 50:10 apply when $v=n$, the following differentiation and integration formulas are simpler than the general cases:
+
+
+\begin{gather*}
+\frac{d}{d x} \mathrm{I}_{0}(x)=\mathrm{I}_{1}(x)  \tag{49:10:1}\\
+\frac{d}{d x} \mathrm{I}_{1}(x)=\mathrm{I}_{0}(x)-\frac{\mathrm{I}_{1}(x)}{x}  \tag{49:10:2}\\
+\left.\int_{0}^{x} \mathrm{I}_{0}(t) \mathrm{d} t=\frac{\pi x}{2}\left[\mathrm{I}_{0}(x)\right]_{-1}(x)-\mathrm{I}_{1}(x) \mathrm{l}_{0}(x)\right]  \tag{49:10:3}\\
+\int_{0}^{x} \mathrm{I}_{1}(t) \mathrm{d} t=\mathrm{I}_{0}(x)-1  \tag{49:10:4}\\
+\int_{0}^{x} t \mathrm{I}_{0}(t) \mathrm{d} t=x \mathrm{I}_{1}(x)  \tag{49:10:5}\\
+\int_{0}^{x} t \mathrm{I}_{1}(t) \mathrm{d} t=\frac{\pi x}{2}\left[\mathrm{I}_{1}(x) \mathrm{I}_{0}(x)-\mathrm{I}_{0}(x) \mathrm{I}_{1}(x)\right] \tag{49:10:6}
+\end{gather*}
+
+
+In these equations $1_{n}$ represents a modified Struve function [Section 57:13].\\
+An indefinite integral, specific to integer orders, is
+
+
+\begin{equation*}
+\int_{0}^{x} \exp (-t) \mathrm{I}_{n}(t) \mathrm{d} t=\exp (-x)\left[(n+x) \mathrm{I}_{0}(x)+x \mathrm{I}_{1}(x)+2 \sum_{j=1}^{n-1}(n-j) \mathrm{I}_{j}(x)\right]-n \tag{49:10:7}
+\end{equation*}
+
+
+Because the sum is empty if $n<2$, the $n=0$ and $n=1$ cases of 49:10:7 are particularly simple.\\
+The definite integrals listed in Section 50:10 apply when $v=n$, as do the differintegration formulas listed there. Special instances of the latter are the semioperations
+
+
+\begin{equation*}
+\frac{\mathrm{d}^{1 / 2}}{\mathrm{~d} x^{1 / 2}} \mathrm{I}_{0}(\sqrt{x})=\frac{\cosh (\sqrt{x})}{\sqrt{\pi x}} \quad \text { and } \quad \frac{\mathrm{d}^{-1 / 2}}{\mathrm{~d} x^{-1 / 2}} \mathrm{I}_{0}(\sqrt{x})=\frac{2}{\sqrt{\pi}} \sinh (\sqrt{x}) \tag{49:10:8}
+\end{equation*}
+
+
+Among Laplace transforms of modified Bessel functions of integer order are:
+
+
+\begin{equation*}
+\int_{0}^{\infty} \mathrm{I}_{0}(b t) \exp (-s t) \mathrm{d} t=\mathscr{L}\left\{\mathrm{I}_{0}(b t)\right\}=\frac{1}{\sqrt{s^{2}-b^{2}}} \tag{49:10:9}
+\end{equation*}
+
+
+
+\begin{equation*}
+\int_{0}^{\infty} t^{n} \mathrm{I}_{n}(b t) \exp (-s t) \mathrm{d} t=\mathscr{L}\left\{t^{n} \mathrm{I}_{n}(b t)\right\}=\frac{(2 n-1)!!b^{n}}{\left(s^{2}-b^{2}\right)^{(2 n+1) / 2}} \tag{49:10:10}
+\end{equation*}
+
+
+\section*{49:11 COMPLEX ARGUMENT}
+\begin{center}
+\includegraphics[max width=\textwidth, alt={}]{64563882-3f55-4c01-ad67-d024458fff39-07_770_1702_958_212}
+\end{center}
+
+Figure 49-2 shows the real and imaginary parts of $\mathrm{I}_{0}(z)$, where $z=x+i y$. Of course, taking sections through these three-dimensional graphs along the $x$-axis, where $y=0$, gives the modified Bessel function of real argument. This implies
+
+
+\begin{equation*}
+\operatorname{Re}\left\{\mathrm{I}_{0}(x+0 i)\right\}=\mathrm{I}_{0}(x) \quad \text { and } \quad \operatorname{Im}\left\{\mathrm{I}_{0}(x+0 i)\right\}=0 \tag{49:11:1}
+\end{equation*}
+
+
+It is instructive, however, also to cut along the $y$-axis, where $x=0$, because the resulting profile is that of the (unmodified) Bessel function [Chapter 52]
+
+
+\begin{equation*}
+\operatorname{Re}\left\{\mathrm{I}_{0}(0+i y)\right\}=\mathrm{J}_{0}(y) \quad \text { and } \quad \operatorname{Im}\left\{\mathrm{I}_{0}(0+i y)\right\}=0 \tag{49:11:2}
+\end{equation*}
+
+
+There is also interest in sectioning this figure diagonally, because this gives rise to Kelvin functions [Chapter 55]. Cutting along the $y=+x$ diagonal generates the following profiles
+
+
+\begin{equation*}
+\operatorname{Re}\left\{\mathrm{I}_{0}(x+i x)\right\}=\operatorname{ber}_{0}(\sqrt{2} x) \quad \text { and } \quad \operatorname{Im}\left\{\mathrm{I}_{0}(x+i x)\right\}=\operatorname{bei}_{0}(\sqrt{2} x) \tag{49:11:3}
+\end{equation*}
+
+
+whereas along the other diagonal, the imaginary component has the opposite sign:
+
+
+\begin{equation*}
+\operatorname{Re}\left\{\mathrm{I}_{0}(x-i x)\right\}=\operatorname{ber}_{0}(\sqrt{2} x) \quad \text { and } \quad \operatorname{Im}\left\{\mathrm{I}_{0}(x-i x)\right\}=-\operatorname{bei}_{0}(\sqrt{2} x) \tag{49:11:4}
+\end{equation*}
+
+
+The relationship between the various I, J, ber and bei cylinder functions, revealed for the zero order case in the equations above, may be further clarified by expressing the complex variable in polar $z=\rho \exp (i \theta)$, rather than in rectangular $z=x+i y$, coordinates. As illustrated diagrammatically in Figure 49-3, one then has
+
+49:11:5
+
+\begin{table}[h]
+\begin{center}
+\begin{tabular}[t]{|l|}
+\hline
+\begin{tabular}[t]{|l|}
+\hline
+$I_{0}(z)=I_{0}(\rho \exp (i \theta))= \begin{cases}\mathrm{I}_{0}(\rho) & \theta=0 \text { or } \pi \\ \text { ber }_{0}(\rho)+i \text { bei }_{0}(\rho) & \theta=\frac{1}{4} \pi \text { or } \frac{-3}{4} \pi \\ \mathrm{~J}_{0}(\rho) & \theta= \pm \frac{1}{2} \pi \\ \text { ber }_{0}(\rho)-i \text { bei }_{0}(\rho) & \theta=\frac{3}{4} \pi \text { or } \frac{-1}{4} \pi\end{cases}$ \\
+\hline
+\end{tabular} \\
+\hline
+\end{tabular}
+\captionsetup{labelformat=empty}
+\caption{\begin{center}
+\includegraphics[max width=\textwidth, alt={}]{64563882-3f55-4c01-ad67-d024458fff39-08_531_551_309_1385}
+\end{center}}
+\end{center}
+\end{table}
+
+Figure 49-4 shows the real and imaginary parts of $\mathrm{I}_{1}(x)$. Again, sectioning at right angles to the real axis gives rise to Bessel J functions, whereas scission at angles of 45° or 135° produces Kelvin ber ${ }_{0}$ and bei ${ }_{0}$ functions, though the relationships are somewhat different from the $n=0$ case. The analogue of Figure 49-3 for the modified Bessel function of unity order is shown in the polar diagram Figure 49-5.\\
+\includegraphics[max width=\textwidth, alt={}, center]{64563882-3f55-4c01-ad67-d024458fff39-08_766_1701_1074_213}
+
+Properties of the general $\mathrm{I}_{n}$ function of complex argument may be deduced from equation 49:5:4 or from information in Section 50:11.
+
+Interesting window functions [Section 9:13] arise from the inverse Laplace transformation of exponentially weighted modified Bessel functions of integer order. Two examples of these inverse transforms, which are nonzero for $0<t<2 b$ but zero for $t>2 b$, are
+
+\begin{figure}[h]
+\begin{center}
+
+\begin{align*}
+\int_{\alpha-i \infty}^{\alpha+i \infty} \exp (-b s) \mathrm{I}_{0}(b s) \frac{\exp (t s)}{2 \pi i} \mathrm{~d} s & =\Im\left\{\exp (-b s) \mathrm{I}_{0}(b s)\right\}  \tag{49:11:6}\\
+& =\frac{\mathrm{u}(t)-\mathrm{u}(t-2 b)}{\pi \sqrt{t(2 b-t)}}
+\end{align*}
+
+\captionsetup{labelformat=empty}
+\caption{Figure 49-5}
+\end{center}
+\end{figure}
+
+and
+
+
+\begin{equation*}
+\int_{\alpha-i \infty}^{\alpha+i \infty} \exp (-b s) \mathrm{I}_{1}(b s) \frac{\exp (t s)}{2 \pi i} \mathrm{~d} s=\Im\left\{\exp (-b s) \mathrm{I}_{1}(b s)\right\}=\frac{[\mathrm{u}(t)-\mathrm{u}(t-2 b)](b-t)}{\pi b \sqrt{t(2 b-t)}} \tag{49:11:7}
+\end{equation*}
+
+
+\section*{49:12 GENERALIZATIONS}
+The next chapter addresses modified Bessel functions $\mathrm{I}_{v}(x)$ of unrestricted order.
+
+\section*{49:13 COGNATE FUNCTIONS}
+The modified Bessel functions of integer order are among the simplest of cylinder functions [Section 49:14], to all of which $\mathrm{I}_{n}(x)$ is closely related.
+
+The modified Bessel function of zero order and argument $2 \sqrt{x}$
+
+
+\begin{equation*}
+\mathrm{I}_{0}(2 \sqrt{x})=\sum_{j=0}^{\infty} \frac{1}{(1)_{j}(1)_{j}} x^{j} \tag{49:13:1}
+\end{equation*}
+
+
+is one of the hypergeometric basis functions [Section 43:14]. As such, it is the progenitor of a large number of named, and an infinite number of unnamed, functions. The functions listed in Table 18-5 and 18-6 are examples of the functions that may be synthesized from $\mathrm{I}_{0}(2 \sqrt{x})$ or its counterpart $\mathrm{J}_{0}(2 \sqrt{x})$.
+
+\section*{49:14 RELATED TOPIC: cylinder functions generally}
+Functions that satisfy either the differential equation known as Bessel's equation
+
+
+\begin{equation*}
+\frac{\mathrm{d}^{2} \mathrm{f}}{\mathrm{~d} x^{2}}+\frac{1}{x} \frac{\mathrm{df}}{\mathrm{~d} x}-\left(\frac{v^{2}}{x^{2}}-1\right) \mathrm{f}=0 \tag{49:14:1}
+\end{equation*}
+
+
+or that named Bessel's modified equation
+
+
+\begin{equation*}
+\frac{\mathrm{d}^{2} \mathrm{f}}{\mathrm{~d} x^{2}}+\frac{1}{x} \frac{\mathrm{df}}{\mathrm{~d} x}-\left(\frac{v^{2}}{x^{2}}+1\right) \mathrm{f}=0 \tag{49:14:2}
+\end{equation*}
+
+
+or certain very similar equations, are known collectively as cylinder functions, because they arise in the solution of problems involving cylindrical (and other) geometries. The name Bessel functions is also sometimes applied generically to this collection of functions, though not in this Atlas. All cylinder functions are bivariate, with an order $v$ and an argument $x$. Interest focuses on positive values of $v$ and $x$, though the definitions of some cylinder functions remain valid for negative arguments or orders. Rational orders, such as $v=1, \frac{3}{2}$, or $\frac{1}{3}$ are of especial interest because of their frequent occurrence in practical applications.
+
+The relationship between the functions that satisfy $49: 14: 1$ and those that satisfy $49: 14: 2$ is exactly like that between, say, $\cos (x)$ and $\cosh (x)$ and it would therefore be appropriate to use the adjectives "circular" and "hyperbolic" to distinguish the two groups of functions. In practice the term "circular" is seldom employed, whereas "hyperbolic" is in frequent use to designate solutions of 49:14:2 and was so used in the first edition of this Atlas. Another name is Bessel functions of imaginary argument. Most usually, however, the adjective "modified" is employed, and this is the preferred descriptor in this second edition of the Atlas and for Equator. Thus a certain solution of equation 49:14:1 is known generally as the Bessel function; whereas the modified Bessel function or\\
+hyperbolic Bessel function is the corresponding solution of $49: 14: 2$.\\
+Two solutions of the Bessel equation 49:14:1 are given the symbols $\mathrm{J}_{v}(x)$ and $\mathrm{Y}_{v}(x)$ and the names Bessel function of the first kind and Bessel function of the second kind. However, it is cumbersome to use such long names, so the unqualified name Bessel function is usually applied to the important $\mathrm{J}_{v}(x)$ function, while $\mathrm{Y}_{v}(x)$ is called the Neumann function (Weber's function is an alternative name and $\mathrm{N}_{v}(x)$ is an alternative symbol). These two solutions have radically different properties near $x=0$ and, on this basis, the Bessel function is described as "regular" and Neumann function as "irregular". For the most part, regular functions adopt the value zero when their argument is zero, whereas irregular functions often approach $\pm \infty$ in the $x \rightarrow 0$ limit.
+
+As discussed in Section 24:14, second order differential equations can have only two "linearly independent" solutions. However, linear combinations of such solutions are also solutions of the differential equation and, in solving Bessel's equation, it is often convenient to use such combinations in preference to $\mathrm{J}_{v}(x)$ and $\mathrm{Y}_{v}(x)$. One such combination,
+
+
+\begin{equation*}
+\cos (v \pi) \mathrm{J}_{v}(x)-\sin (v \pi) \mathrm{Y}_{v}(x)=\mathrm{J}_{-v}(x) \tag{49:14:3}
+\end{equation*}
+
+
+provides a solution which corresponds to a J function of negative order, but which is inapplicable (because $\mathrm{J}_{-v}(x)$ then merely duplicates $\mathrm{J}_{v}(x)$ or its negative) when $v$ is an integer. Two other combinations, useful in certain applications, are the Bessel function of the third kind or the Hankel function
+
+
+\begin{equation*}
+\mathrm{J}_{v}(x)+i \mathrm{Y}_{v}(x)=\mathrm{H}_{v}^{(1)}(x) \quad \text { and } \quad \mathrm{J}_{v}(x)-i \mathrm{Y}_{v}(x)=\mathrm{H}_{v}^{(2)}(x) \tag{49:14:4}
+\end{equation*}
+
+
+being known individually as Hankel functions of the first and second kinds.\\
+The storyline is similar for the modified (or hyperbolic) family of functions. There is a regular solution $\mathrm{I}_{v}(x)$, known as the modified Bessel function of the first kind or more simply as the modified Bessel function, as in earlier sections of this chapter. There is an irregular solution $\mathrm{K}_{v}(x)$ described variously as the modified Bessel function of the third kind, Bessel's function of the second kind of imaginary argument, the modified Hankel function, the Basset function and the Macdonald function, the last being the name used exclusively in this edition of the Atlas. In the modified family, the combination that yields functions of negative order is
+
+
+\begin{equation*}
+\mathrm{I}_{v}(x)+\frac{2}{\pi} \sin (v \pi) \mathrm{K}_{v}(x)=\mathrm{I}_{-v}(x) \tag{49:14:5}
+\end{equation*}
+
+
+but is not the precise analogue of 49:14:3 because of the substantially different definitions of the Macdonald and Neumann functions.
+
+In summary, the symbols and colloquial names adopted by this Atlas for the major cylinder functions are:
+
+\begin{center}
+\begin{tabular}[t]{|l|l|l|l|}
+\hline
+\multicolumn{2}{|c|}{differential equation 49:14:1} & \multicolumn{2}{|c|}{differential equation 49:14:2} \\
+\hline
+regular solution & irregular solution & regular solution & irregular solution \\
+\hline
+\begin{tabular}[t]{l}
+$\mathrm{J}_{v}(x)$ \\
+Bessel function \\[0pt]
+[Chapters 52 and 53] \\
+\end{tabular} & \begin{tabular}[t]{l}
+$\mathrm{Y}_{v}(x)$ \\
+Neumann function \\[0pt]
+[Chapter 54] \\
+\end{tabular} & \begin{tabular}[t]{l}
+$\mathrm{I}_{v}(x)$ \\
+modified Bessel function \\[0pt]
+[Chapters 49 and 50] \\
+\end{tabular} & \begin{tabular}[t]{l}
+$\mathrm{K}_{v}(x)$ \\
+Macdonald function \\[0pt]
+[Chapter 51] \\
+\end{tabular} \\
+\hline
+\end{tabular}
+\end{center}
+
+Only when $v$ is half of an odd integer can solutions of equations 49:14:1 and 49:14:2 be expressed as functions simpler than cylinder functions. The names of such unusually simple functions incorporate the adjective "spherical" and use a lower case symbolism. Thus
+
+
+\begin{equation*}
+\mathrm{j}_{n}(x)=\sqrt{\frac{\pi}{2 x}} \mathrm{~J}_{n+\frac{1}{2}}(x) \quad[\text { see Section 32:13 }] \tag{49:14:6}
+\end{equation*}
+
+
+
+\begin{equation*}
+\mathrm{y}_{n}(x)=\sqrt{\frac{\pi}{2 x}} \mathrm{Y}_{n+\frac{1}{2}}(x) \quad[\text { see Section 32:13 }] \tag{49:14:7}
+\end{equation*}
+
+
+
+\begin{equation*}
+\mathrm{i}_{n}(x)=\sqrt{\frac{\pi}{2 x}} \mathrm{I}_{n+\frac{1}{2}}(x) \quad[\text { see Section 28:13] } \tag{49:14:8}
+\end{equation*}
+
+
+and
+
+
+\begin{equation*}
+\mathrm{k}_{n}(x)=\sqrt{\frac{\pi}{2 x}} \mathrm{~K}_{n+\frac{1}{2}}(x) \quad[\text { see Section 26:13 }] \tag{49:14:9}
+\end{equation*}
+
+
+and these spherical cylinder functions are addressed in earlier chapters. As well, many of these spherical cylinder functions represent special cases of the Struve function [Chapter 57] and its modified counterpart. There are also spherical Hankel functions, $\mathrm{h}_{n}^{(1)}$ and $\mathrm{h}_{n}^{(2)}$, defined similarly but not discussed in this Atlas.
+
+Cylinder functions of order $\frac{1}{3}$ are termed Airy functions and are addressed in Chapter 56. Besides providing solutions of instances of equation 49:14:1, these functions also solve the simpler differential equation
+
+
+\begin{equation*}
+\frac{\mathrm{d}^{2} \mathrm{f}}{\mathrm{~d} x^{2}}-x \mathrm{f}=0 \tag{49:14:10}
+\end{equation*}
+
+
+known as Airy's equation.\\
+Close cousins of the Bessel differential equations $49: 14: 1$ and $49: 14: 2$ are the two differential equations
+
+
+\begin{equation*}
+\frac{\mathrm{d}^{2} \mathrm{f}}{\mathrm{~d} x^{2}}+\frac{1}{x} \frac{\mathrm{df}}{\mathrm{~d} x}-\left(\frac{v^{2}}{x^{2}} \pm i\right) \mathrm{f}=0 \tag{49:14:11}
+\end{equation*}
+
+
+which incorporate the imaginary $i$ in place of unity. Solutions of these equations are known as Kelvin functions and are the subject of Chapter 55.
+
+Not usually classified as cylinder functions, but closely related to them, are the Struve functions of Chapter 57. These participate in the solutions of inhomogeneous versions of equations 49:14:1 and 49:14:2; that is, analogues of these differential equations with nonzero right-hand sides.
+
+\section*{CHAPTER 50}
+\section*{THE MODIFIED BESSEL FUNCTION $\mathbf{I}_{\mathbf{v}}(\boldsymbol{x})$ OF ARBITRARY ORDER}
+Because applications of the (unmodified) Bessel function predated and outnumber those of this chapter's function, the standard nomenclature treats the I function as subordinate to the J function, being designated as a "modified" version thereof. With equal, if not greater, validity one could regard the J function as a modification of the I function.
+
+\section*{50:1 NOTATION}
+The names hyperbolic Bessel function, Bessel function of imaginary argument, and Basset function are alternative names. Sometimes the moniker modified Bessel function of the first kind is used.
+
+The symbol $\mathrm{I}_{v}(x)$ is standard, $v$ and $x$ being termed the order and argument of the function. See Section 28:13 for the $\mathrm{i}_{v}(x)$ symbol.\\
+\includegraphics[max width=\textwidth, alt={}, center]{64563882-3f55-4c01-ad67-d024458fff39-12_1175_1166_1270_770}
+
+\section*{50:2 BEHAVIOR}
+\begin{center}
+\includegraphics[max width=\textwidth, alt={}]{64563882-3f55-4c01-ad67-d024458fff39-13_928_791_273_1144}
+\end{center}
+
+Unless $v$ is an integer, the modified Bessel function $\mathrm{I}_{v}(x)$ is complex when its argument is negative. Accordingly, $x$ is treated as positive in most of this chapter and that is the only region depicted in Figures 50-1 and 50-2.
+
+Irrespective of the order $v$, the modified Bessel function rises steeply as $x$ increases through more positive values. Closer to $x=0$, the behavior of $\mathrm{I}_{v}(x)$ falls into several categories as detailed in Section 50:7. One example from each of the three main categories is shown in Figure 50-2. For $v>0$, such as the $v=2$ case graphed, the function increases monotonically with $x$ from $\mathrm{I}_{v}(0)=0$. For orders in the ranges $-1<v<0,-3<v<-2,-5<v<-4$, etc., such as the $v=-7 / 3$ case graphed, $\mathrm{I}_{v}(0)=+\infty$, which implies that the modified Bessel function must display a minimum when viewed as a function of $x$; such minimal values are positive and often occur not far from $x=1$. For $-2<v<-1,-4<v$ $<-3,-6<v<-5$, etc., such as the $v=-11 / 3$ case graphed, $\mathrm{I}_{v}(0)=-\infty$, and the modified Bessel function is once again a monotonic function of $x$, stretching in value from $-\infty$ to $\infty$, with a single zero but without an extremum.
+
+Unless $v$ is an integer, $\mathrm{I}_{v}(x)$ is complex for negative $x$, whereas this is not the case for the composite function $\mathrm{I}_{v}(x) / x^{v}$. This function equals $2^{-v} / \Gamma(1+v)$ at $x=0$, and remains real for all real arguments. Being even, its properties for negative $x$ are available through the reflection formula
+
+
+\begin{equation*}
+\frac{\mathrm{I}_{v}(-x)}{(-x)^{v}}=\frac{\mathrm{I}_{v}(x)}{x^{v}} \tag{50:2:1}
+\end{equation*}
+
+
+\section*{50:3 DEFINITIONS}
+The following integrals define the modified Bessel function, though only for $v>-\frac{1}{2}$ :
+
+
+\begin{gather*}
+\frac{\sqrt{\pi} \Gamma(v+1 / 2)}{(x / 2)^{v}} \mathrm{I}_{v}(x)=\int_{-1}^{1}\left(1-t^{2}\right)^{(2 v-1) / 2} \exp ( \pm x t) \mathrm{d} t=\int_{-1}^{1}\left(1-t^{2}\right)^{(2 v-1) / 2} \cosh (x t) \mathrm{d} t  \tag{$50: 3: 1$}\\
+\frac{\sqrt{\pi} \Gamma(v+1 / 2)}{(x / 2)^{v}} \mathrm{I}_{v}(x)=\int_{0}^{\pi} \sin ^{2 v}(\theta) \exp \{ \pm x \cos (\theta)\} \mathrm{d} \theta=\int_{0}^{\pi} \sin ^{2 v}(\theta) \cosh \{x \cos (\theta)\} \mathrm{d} \theta \tag{50:3:2}
+\end{gather*}
+
+
+A Kummer function [Chapter 47] reduces to a modified Bessel function whenever the former function's parameters are in a one-to-two ratio:
+
+
+\begin{equation*}
+\frac{(x / 2)^{v} \exp (-x)}{\Gamma(1+v)} \mathrm{M}\left(\frac{1}{2}+v, 1+2 v, 2 x\right)=\mathrm{I}_{v}(x) \tag{50:3:3}
+\end{equation*}
+
+
+As well, a modified Bessel function may be defined through its complex algebraic relationship to an (unmodified) Bessel function as explained in Section 50:11, or via its series expansion 50:6:1.
+
+Below are listed three differential equations and their solutions:
+
+$$
+\begin{array}{cc}
+x^{2} \frac{\mathrm{~d}^{2} \mathrm{f}}{\mathrm{~d} x^{2}}+x \frac{\mathrm{df}}{\mathrm{~d} x}-\left(x^{2}+v^{2}\right) \mathrm{f}=0 & \mathrm{f}=w_{1} \mathrm{I}_{v}(x)+w_{2} \mathrm{I}_{-v}(x) \qquad\text{50:3:4} \\
+x \frac{\mathrm{~d}^{2} \mathrm{f}}{\mathrm{~d} x^{2}}+(2 v+1) \frac{\mathrm{df}}{\mathrm{~d} x}-x \mathrm{f}=0 & \mathrm{f}=\frac{w_{1}}{x^{v}} \mathrm{I}_{v}(x)+\frac{w_{2}}{x^{v}} \mathrm{I}_{-v}(x) \qquad\text{50:3:5} \\
+x \frac{\mathrm{~d}^{2} \mathrm{f}}{\mathrm{~d} x^{2}}+(v+1) \frac{\mathrm{df}}{\mathrm{~d} x}-\mathrm{f}=0 & \mathrm{f}=\frac{w_{1}}{(2 \sqrt{x})^{v}} \mathrm{I}_{v}(2 \sqrt{x})+\frac{w_{2}}{(2 \sqrt{x})^{v}} \mathrm{I}_{-v}(2 \sqrt{x}) \qquad\text{50:3:6}
+\end{array}
+$$
+
+These differential equations, and several others, serve to define the modified Bessel function, but the listed solutions are incomplete when $v$ is an integer. See Section 49:3 for those cases.
+
+The synthetic operations discussed in Section 43:14 can generate any modified Bessel function from the zeroorder prototype:
+
+
+\begin{equation*}
+\mathrm{I}_{0}(2 \sqrt{x}) \xrightarrow[v+1]{1} \frac{\Gamma(1+v)}{(x / 2)^{v}} \mathrm{I}_{v}(2 \sqrt{x}) \tag{50:3:7}
+\end{equation*}
+
+
+\section*{50:4 SPECIAL CASES}
+Modified Bessel functions of integer order are the subject of Chapter 49.\\
+When the order is an odd multiple of $\pm \frac{1}{2}$, modified Bessel functions are termed spherical and they reduce to hyperbolic cosines or sines, as discussed in Section 28:13.
+
+Modified Bessel functions of order $\pm \frac{1}{3}$ are closely related to the Airy functions of Chapter 56. The relationship
+
+
+\begin{equation*}
+\mathrm{I}_{ \pm 1 / 3}(x)=\frac{1}{2} \sqrt{\frac{3}{\hat{x}}}[\operatorname{Bi}(\hat{x}) \mp \sqrt{3} \operatorname{Ai}(\hat{x})] \quad \hat{x}=\left(\frac{3 x}{2}\right)^{2 / 3} \tag{50:4:1}
+\end{equation*}
+
+
+is obeyed. When the order is $\pm 2 / 3$, the corresponding formula involves the derivatives of the Airy functions
+
+
+\begin{equation*}
+\mathrm{I}_{ \pm 2 / 3}(x)=\frac{\sqrt{3}}{2 \hat{x}}\left[\frac{\mathrm{~d}}{\mathrm{~d} \hat{x}} \operatorname{Bi}(\hat{x}) \mp \sqrt{3} \frac{\mathrm{~d}}{\mathrm{~d} \hat{x}} \operatorname{Ai}(\hat{x})\right] \quad \hat{x}=\left(\frac{3 x}{2}\right)^{2 / 3} \tag{50:4:2}
+\end{equation*}
+
+
+These formulas involve a radical change in argument.\\[0pt]
+A similar change in argument is sometimes helpful in expressing a modified Bessel function as a weighted sum of two or more parabolic cylinder functions [Chapter 46]. Such expressions exist whenever the order is a positive or negative odd multiple of $\frac{1}{4}$. The simplest cases are\\
+50:4:3\\
+50:4:4
+
+$$
+\left.\begin{array}{c}
+\mathrm{I}_{ \pm 1 / 4}(x)=\frac{\mathrm{D}_{-1 / 2}\left(-x^{\prime}\right) \mp \mathrm{D}_{-1 / 2}\left(x^{\prime}\right)}{\sqrt{\pi x^{\prime}}} \\
+\mathrm{I}_{ \pm 3 / 4}(x)=\frac{\mp 2 \mathrm{D}_{1 / 2}\left(x^{\prime}\right)+2 \mathrm{D}_{1 / 2}\left(-x^{\prime}\right) \pm x^{\prime} \mathrm{D}_{-1 / 2}\left(x^{\prime}\right)+x^{\prime} \mathrm{D}_{-1 / 2}\left(-x^{\prime}\right)}{\sqrt{\pi\left(x^{\prime}\right)^{3}}}
+\end{array}\right\} \quad x^{\prime}=2 \sqrt{x}
+$$
+
+and others may be constructed via recursion 50:5:2.
+
+\section*{50:5 INTRARELATIONSHIPS}
+A modified Bessel function of one order may be converted to another order by the synthetic process
+
+
+\begin{equation*}
+\frac{\Gamma(v+1)}{(x / 2)^{v}} \mathrm{I}_{v}(2 \sqrt{x}) \xrightarrow[v^{\prime}]{v} \frac{\Gamma\left(v^{\prime}+1\right)}{(x / 2)^{v^{\prime}}} \mathrm{I}_{v^{\prime}}(2 \sqrt{x}) \tag{50:5:1}
+\end{equation*}
+
+
+as prescribed in Section 43:14. As well, the recursion formula
+
+
+\begin{equation*}
+\mathrm{I}_{v+1}(x)=\mathrm{I}_{v-1}(x)-\frac{2 v}{x} \mathrm{I}_{v}(x) \tag{50:5:2}
+\end{equation*}
+
+
+may be applied to change the order of a modified Bessel function by an integer increment of decrement.\\
+The two functions $\mathrm{I}_{v}(x)$ and $\mathrm{I}_{-v}(x)$ are identical if $v$ is an integer; otherwise
+
+
+\begin{equation*}
+\mathrm{I}_{-v}(x)=\mathrm{I}_{v}(x)+\frac{2 \sin (v \pi)}{\pi} \mathrm{K}_{v}(x) \tag{50:5:3}
+\end{equation*}
+
+
+where $\mathrm{K}_{v}(x)$ is the Macdonald function of Chapter 51. This equation may be regarded as an order-reflection formula. There are similar order-reflection formulas, namely
+
+
+\begin{equation*}
+\mathrm{I}_{v-1 / 2}(x) \mathrm{I}_{-v-1 / 2}(x)=\mathrm{I}_{1 / 2-v}(x) \mathrm{I}_{v+1 / 2}(x)+\frac{2 \cos (v \pi)}{\pi x} \tag{50:5:4}
+\end{equation*}
+
+
+and
+
+
+\begin{equation*}
+\mathrm{I}_{-v}(x) \mathrm{I}_{v \pm 1}(x)=\mathrm{I}_{v}(x) \mathrm{I}_{-v \mp 1}(x)+\frac{2 \sin (v \pi)}{\pi x} \tag{50:5:5}
+\end{equation*}
+
+
+for the product of two modified Bessel functions whose orders sum to ±1.\\
+On setting $b=i=\sqrt{-1}$, the argument-multiplication formula
+
+
+\begin{equation*}
+\frac{\mathrm{I}_{v}(b x)}{b^{v}}=\sum_{j=0}^{\infty} \frac{\mathrm{I}_{j+v}(x)}{j!}\left(\frac{\left(b^{2}-1\right) x}{2}\right)^{j} \tag{50:5:6}
+\end{equation*}
+
+
+generates the summation
+
+
+\begin{equation*}
+\mathrm{I}_{v}(x)-\frac{x}{1!} \mathrm{I}_{v+1}(x)+\frac{x^{2}}{2!} \mathrm{I}_{v+2}(x)-\cdots=\sum_{j=0}^{\infty} \frac{(-x)^{j}}{j!} \mathrm{I}_{j+v}(x)=\frac{\mathrm{I}_{v}(i x)}{i^{v}}=\mathrm{J}_{v}(x) \tag{50:5:7}
+\end{equation*}
+
+
+whereas setting $b=\sqrt{3}$ leads to a similar series, but lacking the alternating signs.
+
+
+\begin{equation*}
+\mathrm{I}_{v}(x)+\frac{x}{1!} \mathrm{I}_{v+1}(x)+\frac{x^{2}}{2!} \mathrm{I}_{v+2}(x)+\cdots=\sum_{j=0}^{\infty} \frac{x^{j}}{j!} \mathrm{I}_{j+v}(x)=\frac{\mathrm{I}_{v}(\sqrt{3} x)}{3^{v / 2}} \tag{50:5:8}
+\end{equation*}
+
+
+Replacing $b$ in 50:5:6 by $1+(y / x)$ converts that equation into an argument-addition formula, though not a very useful one.
+
+\section*{50:6 EXPANSIONS}
+The convergent power series expansion for the modified Bessel function
+
+
+\begin{equation*}
+\mathrm{I}_{v}(x)=\frac{(x / 2)^{v}}{\Gamma(1+v)}+\frac{(x / 2)^{2+v}}{1!\Gamma(2+v)}+\frac{(x / 2)^{4+v}}{2!\Gamma(3+v)}+\cdots=\sum_{j=0}^{\infty} \frac{(x / 2)^{2 j+v}}{j!\Gamma(j+1+v)}=\frac{(x / 2)^{v}}{\Gamma(1+v)} \sum_{j=0}^{\infty} \frac{1}{(1+v)_{j}(1)_{j}}\left(\frac{x^{2}}{4}\right)^{j} \tag{50:6:1}
+\end{equation*}
+
+
+has a hypergeometric formulation. There is also the asymptotic series, valid for large $x$
+
+
+\begin{equation*}
+\mathrm{I}_{v}(x) \sim \frac{\exp (x)}{\sqrt{2 \pi x}}\left[1+\frac{\frac{1}{4}-v^{2}}{2 x}+\frac{\left(\frac{9}{4}-v^{2}\right)\left(\frac{1}{4}-v^{2}\right)}{8 x^{2}}+\frac{\left(\frac{25}{4}-v^{2}\right)\left(\frac{9}{4}-v^{2}\right)\left(\frac{1}{4}-v^{2}\right)}{48 x^{3}}+\cdots\right]=\frac{\exp (x)}{\sqrt{2 \pi x}} \sum_{j=0} \frac{\left(\frac{1}{2}-v\right)_{j}\left(\frac{1}{2}+v\right)_{j}}{j!(2 x)^{j}} \tag{50:6:2}
+\end{equation*}
+
+
+This series terminates when $v= \pm \frac{1}{2}, \pm \frac{3}{2}, \pm \frac{5}{2}, \cdots$ but the expansion is not exact even then. See Section 54:14 for more information about this series and its relation to the auxiliary cylinder functions $\mathrm{fc}_{\nu}(x)$ and $\mathrm{gc}_{\nu}(x)$.
+
+Equation 50:5:7 shows how a J Bessel function may be expressed as a series of I's; the converse is also possible:
+
+
+\begin{equation*}
+\mathrm{I}_{v}(x)=\mathrm{J}_{v}(x)+\frac{x}{1!} \mathrm{J}_{v+1}+\frac{x^{2}}{2!} \mathrm{J}_{v+2}+\cdots=\sum_{j=0}^{\infty} \frac{x^{j}}{j!} \mathrm{J}_{j+v}(x) \tag{50:6:3}
+\end{equation*}
+
+
+\section*{50:7 PARTICULAR VALUES}
+The panel below, in which $m=1,2,3, \cdots$, shows the varied values adopted by $\mathrm{I}_{v}(x)$ at $x=0$ :
+
+\begin{center}
+\begin{tabular}[t]{|l|l|l|l|l|l|}
+\hline
+ & $v>0$ & $v=0$ & $-2 m+1<v<-2 m+2$ & $v= \pm m$ & $-2 m<v<-2 m+1$ \\
+\hline
+$\mathrm{I}_{v}(0)=$ & 0 & 1 & $+\infty$ & 0 & $-\infty$ \\
+\hline
+\end{tabular}
+\end{center}
+
+When $-2<v<-1$, the modified Bessel function encounters a zero somewhere in the range $0<x<1.4$, but we know of no simple formula expressing the location of such a zero, except for the zero of $\mathrm{I}_{-3 / 2}(x)$, which occurs at the value, close to 1.1997, of $x$ such that $\operatorname{coth}(x)=x$. Similar zeros occur whenever $v$ lies between any two consecutive negative integers, the more negative being even.
+
+On the other hand, when $v$ lies between two consecutive nonpositive integers, the more negative of which is odd, the modified Bessel function encounters no zero but rather a minimum. The minimum of $\mathrm{I}_{-\frac{1}{2}}(x)$ occurs where $\operatorname{coth}(x)=2 x$.
+
+\section*{50:8 NUMERICAL VALUES}
+With keyword I, Equator's modified Bessel function routine relies exclusively on equation 50:6:1. Negative arguments are not accepted unless $v$ is an integer.
+
+\section*{50:9 LIMITS AND APPROXIMATIONS}
+Irrespective of its order, the modified Bessel function approaches the same limit
+
+
+\begin{equation*}
+\mathrm{I}_{v}(x) \rightarrow \frac{\exp (x)}{\sqrt{2 \pi x}} \quad x \rightarrow \infty \tag{50:9:1}
+\end{equation*}
+
+
+for large positive argument. For small positive arguments, however, the order has a dominant influence on the function's magnitude, as the limiting operation
+
+
+\begin{equation*}
+\mathrm{I}_{v}(x) \rightarrow \frac{(x / 2)^{v}}{\Gamma(1+v)} \quad x \rightarrow 0 \tag{50:9:2}
+\end{equation*}
+
+
+demonstrates.
+
+\section*{50:10 OPERATIONS OF THE CALCULUS}
+The derivative of the modified Bessel function may be expressed in several ways:
+
+
+\begin{equation*}
+\frac{\mathrm{d}}{\mathrm{~d} x} \mathrm{I}_{v}(x)=\frac{\mathrm{I}_{v+1}(x)+\mathrm{I}_{v-1}(x)}{2}=\mathrm{I}_{v-1}(x)-\frac{v}{x} \mathrm{I}_{v}(x)=\mathrm{I}_{v+1}(x)+\frac{v}{x} \mathrm{I}_{v}(x) \tag{50:10:1}
+\end{equation*}
+
+
+Other differentiation formulas include the pleasingly symmetrical result
+
+
+\begin{equation*}
+\frac{\mathrm{d}}{\mathrm{~d} x}\left\{x^{ \pm v} \mathrm{I}_{v}(x)\right\}=x^{ \pm v} \mathrm{I}_{v \mp 1}(x) \tag{50:10:2}
+\end{equation*}
+
+
+and Rayleigh's formula
+
+
+\begin{equation*}
+\left(\frac{1}{x} \frac{\mathrm{~d}}{\mathrm{~d} x}\right)^{n}\left\{x^{ \pm v} \mathrm{I}_{v}(x)\right\}=x^{ \pm v-n} \mathrm{I}_{v \mp n}(x) \quad n=1,2,3, \cdots \tag{50:10:3}
+\end{equation*}
+
+
+Changing the argument $x$ in Rayleigh's formula to $2 \sqrt{x}$ leads to an expression for multiple differentiation of $x^{v / 2} \mathrm{I}_{v}(2 \sqrt{x})$ that can be generalized to
+
+
+\begin{equation*}
+\frac{\mathrm{d}^{\mu}}{\mathrm{d} x^{\mu}}\left\{x^{v / 2} \mathrm{I}_{\mu}(2 \sqrt{x})\right\}=x^{(v-\mu) / 2} \mathrm{I}_{v-\mu}(2 \sqrt{x}) \tag{50:10:4}
+\end{equation*}
+
+
+where $\mu$ is not necessarily a positive integer.\\
+Formulas for indefinite integrals of the modified Bessel function include
+
+
+\begin{equation*}
+\int_{0}^{x} \mathrm{I}_{v}(t) \mathrm{d} t=2\left[\mathrm{I}_{v+1}(x)-\mathrm{I}_{v+3}(x)+\mathrm{I}_{v+5}(x)-\cdots\right]=2 \sum_{j=0}^{\infty}(-)^{j} \mathrm{I}_{v+1+2 j}(x) \quad v>-1 \tag{50:10:5}
+\end{equation*}
+
+
+
+\begin{equation*}
+\left.\left.\int_{0}^{x} t^{v} \mathrm{I}_{v}(t) \mathrm{d} t=2^{v-1} \sqrt{\pi} \Gamma\left(\frac{1}{2}+v\right) x\left[\mathrm{I}_{v}(x)\right]_{v-1}(x)-\mathrm{I}_{v-1}(x)\right]_{v}(x)\right] \quad v>-1 / 2 \tag{$50: 10: 6$}
+\end{equation*}
+
+
+
+\begin{equation*}
+\int_{0}^{x} t^{v+1} \mathrm{I}_{v}(t) \mathrm{d} t=x^{v+1} \mathrm{I}_{v+1}(x) \quad v>-1 \tag{50:10:7}
+\end{equation*}
+
+
+
+\begin{equation*}
+\int_{0}^{x} t^{1-v} \mathrm{I}_{v}(t) \mathrm{d} t=x^{1-v} \mathrm{I}_{v-1}(x)-\frac{2^{1-v}}{\Gamma(v)} \tag{50:10:8}
+\end{equation*}
+
+
+and
+
+
+\begin{equation*}
+\int_{0}^{x} t^{-v} \exp ( \pm t) \mathrm{I}_{v}(t) \mathrm{d} t=\frac{x^{1-v} \exp ( \pm x)}{2 v-1}\left[ \pm \mathrm{I}_{v-1}(x)-\mathrm{I}_{v}(x)\right] \mp \frac{2^{1-v}}{(2 v-1) \Gamma(v)} \quad v \neq 1 / 2 \tag{50:10:9}
+\end{equation*}
+
+
+Formula 50:10:6 involves the modified Struve function from Chapter 57.\\
+Among definite integrals and Laplace transforms are
+
+
+\begin{equation*}
+\int_{0}^{1} t^{1+v} \mathrm{I}_{v}(x t) \mathrm{d} t=\frac{\mathrm{I}_{1+v}(x)}{x} \quad v>-1 \tag{50:10:10}
+\end{equation*}
+
+
+
+\begin{equation*}
+\int_{0}^{\infty} \exp \left(-a t^{2}\right) \mathrm{I}_{v}(b t) \mathrm{d} t=\sqrt{\frac{\pi}{4 a}} \exp \left(\frac{b^{2}}{8 a}\right) \mathrm{I}_{v / 2}\left(\frac{b^{2}}{8 a}\right) \tag{50:10:11}
+\end{equation*}
+
+
+
+\begin{equation*}
+\int_{0}^{\infty} \mathrm{I}_{v}(b t) \exp (-s t) \mathrm{d} t=\mathscr{L}\left\{\mathrm{I}_{v}(b t)\right\}=\frac{\left(s-\sqrt{s^{2}-b^{2}}\right)^{v}}{b^{v} \sqrt{s^{2}-b^{2}}} \tag{50:10:12}
+\end{equation*}
+
+
+
+\begin{equation*}
+\int_{0}^{\infty} \exp (-a t) \mathrm{I}_{v}(b t) \exp (-s t) \mathrm{d} t=\mathscr{L}\left\{\exp (-a t) \mathrm{I}_{v}(b t)\right\}=\frac{[\sqrt{s+a+b}-\sqrt{s+a-b}]^{2 v}}{(2 b)^{v} \sqrt{(s+a)^{2}-b^{2}}} \quad v>-1 \tag{50:10:13}
+\end{equation*}
+
+
+The derivative of the modified Bessel function $\mathrm{I}_{v}(x)$ with respect to its order is a function of both $v$ and $x$ :
+
+
+\begin{equation*}
+\frac{\partial}{\partial v} \mathrm{I}_{v}(x)=\ln \left(\frac{x}{2}\right) \mathrm{I}_{v}(x)-\left(\frac{x}{2}\right)^{v} \sum_{j=0}^{\infty} \frac{\psi(v+j+1)}{j!\Gamma(v+j+1)}\left(\frac{x^{2}}{4}\right)^{j}=\sum_{j=0}^{\infty} \frac{\ln (x / 2)-\psi(v+j+1)}{j!\Gamma(v+j+1)}\left(\frac{x}{2}\right)^{2 j+v} \tag{50:10:14}
+\end{equation*}
+
+
+This formula plays an important role in the definition of the Macdonald function [Section 51:3]. The form adopted by this $v$-derivative when $v=0$, namely
+
+
+\begin{equation*}
+\left[\frac{\partial}{\partial v} \mathrm{I}_{v}(x)\right]_{v=0}=\mathrm{K}_{0}(x) \tag{$50: 10: 15$}
+\end{equation*}
+
+
+is of special interest.
+
+\section*{50:11 COMPLEX ARGUMENT}
+Not only is the modified Bessel function generally complex-valued when its argument is complex but also, unless the order is an integer, when it is negative. This is discussed in the context of equation $50: 2: 1$, from which it follows that
+
+
+\begin{equation*}
+\mathrm{I}_{v}(-x)=(-)^{v} \mathrm{I}_{v}(x)=[\cos (v \pi)+i \sin (v \pi)] \mathrm{I}_{v}(x) \tag{50:11:1}
+\end{equation*}
+
+
+The second equality is a consequence of de Moivre's theorem, equation 12:11:1. The same theorem permits the modified Bessel function of complex argument to be defined by replacing the $x$ in definition 50:6:1 by $z$ and making the development [see Section 12:11]
+
+
+\begin{equation*}
+z^{2 j+v}=(x+i y)^{2 j+v}=\rho^{2 j+v} \exp \{i(2 j+v) \theta\}=\rho^{2 j+v}\left[\begin{array}{l}
+\cos \{(2 j+v) \theta\} \\
++i \sin \{(2 j+v) \theta\}
+\end{array}\right]\left\{\begin{array}{l}
+\rho=\sqrt{x^{2}+y^{2}} \\
+\theta=\arctan (y / x)+\frac{\pi}{2}-\frac{\pi}{2} \operatorname{sgn}(x)
+\end{array}\right. \tag{50:11:2}
+\end{equation*}
+
+
+whereby the definitions of the real and imaginary parts are found to be
+
+
+\begin{equation*}
+\operatorname{Re}\left\{\mathrm{I}_{\nu}(z)\right\}=\sum_{j=0}^{\infty} \frac{\cos \{(2 j+v) \theta\}}{j!\Gamma(j+1+v)}\left(\frac{\rho}{2}\right)^{2 j+v} \quad \operatorname{Im}\left\{\mathrm{I}_{\nu}(z)\right\}=\sum_{j=0}^{\infty} \frac{\sin \{(2 j+v) \theta\}}{j!\Gamma(j+1+v)}\left(\frac{\rho}{2}\right)^{2 j+v} \tag{50:11:3}
+\end{equation*}
+
+
+To prevent these parts having multiple values, the complex plane is cut along the negative branch of the real axis.\\
+The name "Bessel function of imaginary argument" often given to $\mathrm{I}_{v}(x)$ is a misnomer, being literally correct only when $v$ is a multiple of 4. For real arguments, the relationships between the I and J functions are
+
+
+\begin{equation*}
+\mathrm{I}_{v}(x)=i^{-v} \mathrm{~J}_{v}(i x) \quad \text { or } \quad \mathrm{J}_{v}(x)=i^{v} \mathrm{I}_{v}(-i x) \tag{50:11:4}
+\end{equation*}
+
+
+When their arguments are complex, the relationship between the two functions may be thought of as a rotation in the complex plane, as exemplified in Section 49:11 for the $v=0$ and 1 cases. To ensure that the functions have single values only, restrictions need to be made that lead to the following relationships between the Bessel function and the modified Bessel function of complex argument
+
+
+\begin{equation*}
+\mathrm{I}_{v}(z)= \begin{cases}(-i)^{v} \mathrm{~J}_{v}(i z) & -\pi<\theta \leq \frac{1}{2} \pi \\ i^{v} \mathrm{~J}_{v}(-i z) & \frac{1}{2} \pi<\theta \leq \pi\end{cases} \tag{50:11:5}
+\end{equation*}
+
+
+where $\theta$ is the phase of $z$ defined as in 50:11:2.
+
+The real and imaginary parts of the modified Bessel function of a complex argument that has equal real and imaginary components serve to define two of the Kelvin functions [Chapter 55]
+
+
+\begin{equation*}
+\mathrm{I}_{v}\left(\frac{x}{\sqrt{2}}+\frac{i x}{\sqrt{2}}\right)=\frac{\operatorname{ber}_{v}(x)+i \operatorname{bei}_{v}(x)}{i^{v}} \tag{50:11:6}
+\end{equation*}
+
+
+where $i^{v}$ is interpretable as $\cos (v \pi / 2)+i \sin (v \pi / 2)$.\\
+An example of an inverse Laplace transform involving a modified Bessel function of arbitrary order is
+
+
+\begin{equation*}
+\int_{\alpha-i \infty}^{\alpha+i \infty} \frac{\exp (-b / s) \mathrm{I}_{v}(b / s)}{s} \frac{\exp (t s)}{2 \pi i} \mathrm{~d} s=\Im\left\{\frac{\exp (-b / s) \mathrm{I}_{v}(b / s)}{s}\right\}=\mathrm{J}_{v}^{2}(\sqrt{2 b t}) \tag{50:11:7}
+\end{equation*}
+
+
+\section*{50:12 GENERALIZATIONS}
+Inasmuch as they solve a differential equation that differs from Bessel's modified equation $50: 3: 4$ only in having a nonzero right-hand side, the modified Struve functions [Section 57:13] may be regarded as a generalization of the modified Bessel function.
+
+\section*{50:13 COGNATE FUNCTIONS}
+There are familial relationships between $\mathrm{I}_{v}(x)$ and all the cylinder functions [Chapters 49-57]. Note in particular,
+
+
+\begin{gather*}
+\mathrm{K}_{v}(x)=\frac{\pi\left[\mathrm{I}_{-v}(x)-\mathrm{I}_{v}(x)\right]}{2 \sin (v \pi)} \quad v \neq 0, \pm 1, \pm 2, \cdots  \tag{50:13:1}\\
+\mathrm{~J}_{v}(x)=i^{v} \mathrm{I}_{v}(-i x) \tag{50:13:2}
+\end{gather*}
+
+
+and
+
+
+\begin{equation*}
+\operatorname{Ai}(x)=\frac{\sqrt{x}}{3}\left[\mathrm{I}_{-1 / 3}\left(\frac{2}{3} x^{3 / 2}\right)-\mathrm{I}_{1 / 3}\left(\frac{2}{3} x^{3 / 2}\right)\right] \quad x>0 \tag{50:13:3}
+\end{equation*}
+
+
+as well as 50:11:6.
+
+
+\end{document}
