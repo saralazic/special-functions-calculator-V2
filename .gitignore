@@ -52,6 +52,10 @@ __pycache__/
 knowledge_base/faiss_index/
 knowledge_base/faiss_index_latex/
 
+# Literature sources and the spef.tex span map
+llm-service/rag/literature/
+llm-service/rag/spef_spans.json
+
 # System files
 .DS_Store
 Thumbs.db
