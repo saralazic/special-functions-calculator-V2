@@ -38,7 +38,7 @@ def chat(request: PromptRequest):
 
         model_name = MODEL_MAP.get(request.model, "llama3:8b")
 
-        context = get_context(request.prompt, model_name, k_each=2)
+        context = get_context(request.prompt, model_name, k_each=4)
         print("Context length:", len(context))
 
         lang_name = "Serbian" if request.language == "sr" else "English"

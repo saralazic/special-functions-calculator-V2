@@ -6,7 +6,12 @@ from langchain_community.embeddings import SentenceTransformerEmbeddings
 
 
 TEX_PATHS = [
+    "llm-service/rag/literature/atlas-1.tex",
+    "llm-service/rag/literature/atlas-2.tex",
+    "llm-service/rag/literature/atlas-3.tex",
+    "llm-service/rag/literature/sjee.tex",
     "llm-service/rag/literature/spef.tex",
+    "llm-service/rag/literature/A-Application.tex"
 ]
 
 # latex knowledge base
